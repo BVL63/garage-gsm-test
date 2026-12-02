@@ -1,0 +1,854 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>АЛЛО ГАРАЖ — Safari 12</title><meta name="allo-garage-version" content="0.7.28-legacy.1"><meta name="theme-color" content="#18324c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="АЛЛО ГАРАЖ"><style>body{font:15px system-ui,Arial;background:#f3f5f8;color:#182334;margin:0}header{background:#18324c;color:white;padding:18px 5%}main{max-width:1150px;margin:22px auto;padding:0 14px}.panel{background:white;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 2px 12px #152b4210}h1{margin:0;font-size:24px}.app-topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.app-exit-button{background:transparent;border:1px solid #7e9ab3;border-radius:10px;color:white;font-size:29px;line-height:1;min-width:44px;min-height:44px;padding:4px;margin:0;flex-shrink:0}.app-exit-button:active{background:#355571}h2{font-size:19px;margin-top:0}.muted{color:#637083;font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));grid-gap:12px;gap:12px}.grid>div{min-width:0}.grid input,.grid select{min-width:0;max-width:100%}#driverCardBirthday{width:100%;min-width:0;max-width:100%;-webkit-min-logical-width:0}label{display:block;font-weight:600;font-size:13px;margin:8px 0}input,select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd3de;border-radius:9px;font:inherit}button{background:#1766a4;color:white;border:0;padding:11px 16px;border-radius:9px;cursor:pointer;font:inherit;margin:5px 6px 5px 0}button.secondary{background:#e9eef4;color:#23394e}button.danger{background:#9b3940}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 8px;border-bottom:1px solid #e3e7ec;text-align:left;white-space:nowrap}.scroll{overflow-x:auto}.stat{background:#f1f6fa;border-radius:10px;padding:14px}.stat b{font-size:23px;display:block}.hidden{display:none}.warn{color:#9d4a11}.good{color:#217447}small{color:#637083}nav button{background:#355571}.main-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:7px;gap:7px;margin-top:12px;max-width:560px}.main-nav .nav-dropdown{position:relative;min-width:0}.main-nav .nav-dropdown summary{display:flex;align-items:center;justify-content:center;gap:5px;list-style:none;background:#355571;border-radius:9px;color:white;padding:11px 4px;font-size:14px;min-width:0;cursor:pointer;-webkit-user-select:none;user-select:none;white-space:nowrap}.main-nav .nav-dropdown summary::-webkit-details-marker{display:none}.main-nav .nav-dropdown summary:focus{outline:2px solid white;outline-offset:2px}.main-nav .nav-dropdown[open] summary{background:#1766a4}.main-nav .nav-dropdown[open] summary span{transform:rotate(180deg)}.main-nav .nav-dropdown-list{position:absolute;z-index:110;left:0;top:calc(100% + 5px);min-width:190px;max-width:285px;max-width:min(78vw,285px);width:-webkit-max-content;width:max-content;padding:6px;background:white;color:#182334;border:1px solid #ccdbea;border-radius:11px;box-shadow:0 10px 28px #10233555}.main-nav .nav-dropdown:last-child .nav-dropdown-list{left:auto;right:0}.main-nav .nav-dropdown-list button{display:block;width:100%;min-width:0;text-align:left;white-space:normal;background:transparent;color:#182334;padding:12px 10px;font-size:14px;line-height:1.3;margin:0;border-radius:7px}.main-nav .nav-dropdown-list button:active,.main-nav .nav-dropdown-list button:hover{background:#e9f2f9}@media(max-width:370px){.main-nav .nav-dropdown summary{font-size:13px;gap:3px}}.documents-actions{display:grid;grid-gap:10px;gap:10px;max-width:470px}.documents-actions button{display:block;width:100%;text-align:left;margin:0}@media(min-width:650px){.main-nav button{font-size:15px}}.foot{padding:12px;color:#637083;text-align:center}.sheet-form{max-width:320px;margin:14px 0}.sheet-row{display:grid;grid-template-columns:124px 166px;align-items:center;grid-gap:8px;gap:8px;margin:8px 0}.sheet-row label{font-weight:600;font-size:13px;white-space:nowrap;margin:0}.sheet-row input,.sheet-row select{box-sizing:border-box;width:166px;min-width:0;margin:0}.sheet-row input[readonly]{background:#edf1f5;color:#253c50}.sheet-form h3{margin:20px 0 10px}@media(max-width:370px){.sheet-form{max-width:100%}.sheet-row{grid-template-columns:42% minmax(0,1fr)}.sheet-row input,.sheet-row select{width:100%}.sheet-row label{font-size:12px}}.journal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.journal-head h2{margin:0}.journal-head button{white-space:nowrap}.new-sheet-link{display:inline-block;background:#1766a4;color:white;text-decoration:none;border-radius:9px;padding:11px 16px;white-space:nowrap;font:inherit}.journal-controls{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;grid-gap:8px;gap:8px;margin:12px 0;max-width:380px}.journal-controls label{margin:0}.journal-month{display:flex;align-items:center;justify-content:space-between;gap:6px}.journal-month button{font-size:22px;min-width:42px;padding:6px 10px;margin:0}.driver-table th,.driver-table td{padding:12px 5px;font-size:12px}.driver-table th:not(:first-child),.driver-table td:not(:first-child){text-align:right}.driver-table tbody tr{cursor:pointer}.driver-table tbody tr:active{background:#e7f2fb}.detail{background:#f1f6fa;border-radius:10px;padding:12px;margin-top:12px}.detail p{margin:7px 0}section#settings{scroll-margin-top:12px}.backup-tools{margin:12px 0;padding:12px;background:#f1f6fa;border-radius:10px}.backup-tools button{font-size:13px}.offline-flag{background:#fff0c2;color:#553f00;padding:8px 12px;text-align:center;font-size:13px}.directory-screen{display:none}.directory-screen.active{display:block}.directory-menu{display:grid;grid-template-columns:1fr;grid-gap:10px;gap:10px;max-width:420px}.directory-menu button{margin:0;text-align:left;background:#edf3fa;color:#18324c;border:1px solid #ccdbea;padding:15px;font-weight:600}.back-directory{background:#e9eef4;color:#23394e}@media(min-width:650px){.directory-menu{grid-template-columns:1fr 1fr}}.journal-overlay{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:1000;background:rgba(13,29,45,.6);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;overscroll-behavior:contain}.journal-overlay.hidden{display:none}.waybill-fields{display:grid;grid-template-columns:minmax(128px,44%) minmax(0,1fr);column-gap:12px;row-gap:0;margin:12px 0 16px}.waybill-label,.waybill-value{padding:9px 0;border-bottom:1px solid #d6e0e9;min-width:0;text-align:left;overflow-wrap:break-word;overflow-wrap:anywhere}.waybill-label{font-weight:600;font-size:14px;color:#4b5d70}.waybill-value{font-size:15px;font-variant-numeric:tabular-nums}.journal-modal .journal-detail-top strong{font-size:21px}@media(max-width:390px){.waybill-fields{grid-template-columns:minmax(116px,46%) minmax(0,1fr);column-gap:8px}.waybill-label{font-size:13px}.waybill-value{font-size:14px}}.journal-modal{width:100%;max-width:550px;width:min(100%,550px);max-height:calc(calc(var(--legacy-vh, 1vh) * 100) - 32px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;margin:0;background:#f1f6fa;padding:18px;border-radius:14px;box-shadow:0 12px 32px #10233555}.journal-detail-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.journal-detail-top strong{min-width:0;flex:1}.journal-detail-close{background:transparent;color:#42556c;border:0;font-size:28px;line-height:1;min-width:44px;min-height:44px;padding:5px;margin:-8px -8px 0 0}.journal-detail-close:focus{outline:2px solid #1766a4}.latest-date-row td{background:#e4f2ff;font-weight:700}.latest-date-row td:first-child{box-shadow:inset 4px 0 #2379bc}.directory-data{min-width:440px}.directory-data th,.directory-data td{padding:10px 8px}.directory-table-head{display:flex;align-items:center;justify-content:space-between}.directory-table-head h3{margin:10px 0}.directory-edit{margin-top:16px;border:1px solid #ccdbea;border-radius:10px;padding:12px}.directory-edit summary{cursor:pointer;font-weight:600}.directory-edit-content{padding-top:12px}/* Fixed app chrome; scroll only the journal rows. Other sections use the middle workspace. */
+html{height:100%;overflow:hidden}
+body{height:100vh;height:calc(var(--legacy-vh, 1vh) * 100);display:flex;flex-direction:column;overflow:hidden}
+header{flex-shrink:0;position:relative;z-index:200;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:12px}
+main{flex:1 1 auto;min-height:0;width:100%;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 auto;padding:12px 14px}
+.foot{flex-shrink:0;background:#f3f5f8;border-top:1px solid #d7e0e8;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));font-size:11px}
+main.legacy-journal{display:flex;flex-direction:column;overflow:hidden}
+main.legacy-journal > #settings{display:none!important}
+#driverJournal:not(.hidden){display:flex;flex-direction:column;flex:1 1 auto;min-height:0;margin-bottom:0}
+#driverJournal .scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#driverJournal .driver-table{border-collapse:separate;border-spacing:0;width:100%}
+#driverJournal .driver-table thead th{position:-webkit-sticky;position:sticky;top:0;z-index:2;background:#edf3fa;box-shadow:0 1px 0 #cbd3de}
+#driverJournal>.muted{flex-shrink:0;margin-bottom:0}
+ .car-documents{display:block}.car-document-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 10px;background:#fff;border:1px solid #d1dce7;border-radius:9px;margin:8px 0}.car-document-row strong{display:block;font-size:14px}.car-document-row small{display:block;margin-top:6px;font-size:12px;overflow-wrap:break-word;overflow-wrap:anywhere}.car-document-row button{flex-shrink:0;margin:0;font-size:13px}.car-doc-extra{display:grid;grid-gap:10px;gap:10px;margin-top:12px}.car-doc-extra label{font-weight:600;font-size:13px}.car-doc-extra textarea{width:100%;box-sizing:border-box;border:1px solid #cbd3de;border-radius:9px;padding:10px;font:inherit}.car-document-editor{padding:8px 0}.car-document-editor h4{font-size:16px;margin:0 0 16px}.car-doc-form{display:grid;grid-template-columns:minmax(0,1fr);grid-gap:12px;gap:12px;max-width:520px}.car-doc-form .car-field{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;grid-gap:10px;gap:10px}.car-doc-form .car-field>span{text-align:left}.car-doc-actions{display:flex;gap:10px;margin:18px 0 10px}.car-doc-actions button{margin:0}@media(max-width:420px){.car-doc-form .car-field{grid-template-columns:105px minmax(0,1fr);gap:8px}}.car-document-editor .car-card-header{margin-bottom:16px}.car-document-editor .car-card-header h4{margin:0}.car-document-editor>.car-card-fields{margin-bottom:14px}.car-card{margin:16px 0;border:1px solid #c8d6e5;background:#f4f8fc;border-radius:12px;padding:14px}.car-card-header{display:flex;align-items:center;justify-content:space-between;gap:10px}.car-card-header h3{margin:0}.car-card-header button{font-size:24px;min-width:42px}.car-tabs{display:flex;overflow-x:auto;gap:4px;margin:12px 0;border-bottom:1px solid #c5d5e4}.car-tabs button{flex:0 0 auto;background:#e3eaf2;color:#263c52;padding:10px 11px;border-radius:8px 8px 0 0;margin:0;font-size:13px}.car-tabs button.active{background:#1766a4;color:#fff}.car-card-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));grid-gap:8px 16px;gap:8px 16px}.car-field{display:grid;grid-gap:4px;gap:4px;margin:0;min-width:0}.car-field span{font-size:13px}.car-field textarea{width:100%;box-sizing:border-box;border:1px solid #cbd3de;border-radius:8px;padding:10px;font:inherit}.car-field input[readonly]{background:#e9eff5}.car-card-actions{display:flex;flex-wrap:wrap;gap:6px}.car-card-actions button{margin:0}.directory-data tbody tr[role=button]{cursor:pointer}.directory-data tbody tr[role=button]:focus{outline:2px solid #1766a4} .update-notice{position:fixed;z-index:1500;top:calc(8px + env(safe-area-inset-top,0px));left:12px;right:12px;max-width:560px;margin:0 auto;padding:14px 16px;border-radius:10px;background:#e4f1ff;color:#133d65;box-shadow:0 6px 22px #152b4233;border:1px solid #c0d7eb;font-size:14px;line-height:1.4;cursor:pointer}.update-notice.update-error{background:#fff2e5;color:#713700;border-color:#e6c9a7} .car-doc-table-wrap{max-width:100%;overflow:auto;overscroll-behavior-x:contain;border:1px solid #cbd8e6;border-radius:9px;background:white}.car-doc-table{width:100%;min-width:800px;border-collapse:separate;border-spacing:0;font-size:13px}.car-doc-table th,.car-doc-table td{padding:12px 10px;border-bottom:1px solid #e1e8ef;border-right:1px solid #eef2f5;text-align:left;vertical-align:middle;white-space:nowrap}.car-doc-table thead th{background:#e5eff8;font-weight:700}.car-doc-table tbody tr:last-child th,.car-doc-table tbody tr:last-child td{border-bottom:0}.car-doc-table tbody th{position:-webkit-sticky;position:sticky;left:0;z-index:1;background:#fff;box-shadow:2px 0 3px #0000000b}.car-doc-table thead th:first-child{position:-webkit-sticky;position:sticky;left:0;z-index:3}.car-doc-table td:last-child button{margin:0;padding:7px 10px;font-size:13px} #directoryMessage:empty{display:none} .car-ocr{border-top:1px solid #d2deeb;padding-top:12px;margin-top:16px}.car-ocr h4{margin:8px 0}.car-ocr-img{max-width:100%;max-height:250px;object-fit:contain;border:1px solid #cbd5e1;border-radius:8px;background:white}.car-ocr-suggestion{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #e0e7ef;overflow-wrap:break-word;overflow-wrap:anywhere}.car-ocr-suggestion button{flex-shrink:0;font-size:13px}.car-ocr-text{font:12px/1.4 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:break-word;overflow-wrap:anywhere;max-height:260px;overflow:auto;padding:10px;background:#fff;border:1px solid #ddd;border-radius:8px}.car-ocr input[type=file]{padding:9px;font-size:13px} .sts-two-scans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:9px;gap:9px;margin-bottom:12px}.sts-two-scans label{font-size:13px}.sts-two-scans input{font-size:12px;padding:8px}.sts-two-scans .car-ocr-img{max-height:190px}@media(max-width:420px){.sts-two-scans{grid-template-columns:1fr}} .car-doc-name{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;border:0;background:transparent;color:#1766a4;font-size:13px;font-weight:700;text-align:left;padding:8px 3px;margin:0;min-height:42px;white-space:nowrap}.car-doc-name:focus{outline:2px solid #1766a4}.car-doc-name:active{text-decoration:underline} .car-ocr-mode-label{display:grid;grid-gap:6px;gap:6px;font-size:13px;font-weight:600;margin:10px 0}.car-ocr-mode-label select{max-width:100%;width:100%} .car-ocr-suggestion label{flex:1;min-width:0;margin:0}.car-ocr-suggestion input{display:block;margin-top:5px;max-width:100%} .catalog-editor{border:1px solid #d8e0e8;border-radius:10px;padding:12px;margin-top:12px}.catalog-editor h4{margin:0 0 12px}.catalog-editor label{display:block}.car-catalog-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));grid-gap:10px;gap:10px;margin-top:12px;padding:12px;border:1px solid #d8e0e8;border-radius:8px}.car-catalog-controls label{min-width:0}
+/* Independent responsive UI layouts; shared records/calculations remain untouched. */
+.interface-mode{font-size:11px;font-weight:650;letter-spacing:.02em;padding:5px 9px;border:1px solid #6686a4;border-radius:999px;white-space:nowrap;color:#dcebf8;margin-right:auto}
+.app-topline{justify-content:flex-start}.app-exit-button{margin-left:auto}
+@media(max-width:899px){
+ body{font-size:15px}
+ header{padding-left:12px;padding-right:12px}
+ .app-topline h1{font-size:20px}
+ .main-nav{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .main-nav .nav-dropdown summary{min-height:44px;box-sizing:border-box}
+ .main-nav .nav-dropdown-list{max-height:min(calc(var(--legacy-vh, 1vh) * 65),460px);overflow-y:auto}
+ main{padding:10px 9px}
+ .panel{padding:12px;border-radius:10px}
+ .directory-table-head{gap:6px}
+ .directory-table-head h3{font-size:17px}
+ .directory-menu{grid-template-columns:1fr 1fr;gap:7px;max-width:none}
+ .directory-menu button{padding:12px 8px;font-size:13px;min-height:50px}
+ .directory-edit{padding:9px}
+ .directory-edit-content .grid{grid-template-columns:1fr}
+ .catalog-editor .grid{grid-template-columns:1fr}
+ .catalog-editor{padding:10px}
+ .car-card{padding:10px;margin:10px 0}
+ .car-card-fields{grid-template-columns:minmax(0,1fr)}
+ .car-tabs{gap:3px;scrollbar-width:thin}
+ .car-tabs button{font-size:12px;padding:10px 9px}
+ .car-doc-table{min-width:750px}
+ .car-doc-actions{flex-wrap:wrap}
+ .car-document-editor .car-doc-form{max-width:none}
+ .journal-controls{max-width:none}
+ button,input,select,textarea{min-height:42px}
+ .car-ocr-suggestion{align-items:stretch}
+ .car-ocr-suggestion button{align-self:center}
+}
+@media(min-width:900px){
+ body{font-size:14px;background:#eaf0f5}
+ header{padding:10px 24px 12px}
+ header .app-topline,header .main-nav{max-width:1600px;margin-left:auto;margin-right:auto}
+ .app-topline h1{font-size:22px}
+ .main-nav{display:flex;justify-content:flex-start;gap:10px;margin-top:9px;max-width:1600px}
+ .main-nav .nav-dropdown{min-width:165px}
+ .main-nav .nav-dropdown summary{justify-content:space-between;padding:9px 15px;font-size:14px}
+ .main-nav .nav-dropdown-list{min-width:230px;max-width:340px}
+ main{max-width:1600px;padding:18px 24px}
+ .panel{padding:24px 28px;border-radius:12px}
+ .directory-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:10px;gap:10px;max-width:none}
+ .directory-menu button{margin:0;min-height:55px}
+ .directory-data{min-width:0}
+ .directory-data th,.directory-data td{padding:11px 12px;font-size:14px}
+ .directory-data thead th{position:-webkit-sticky;position:sticky;top:0;background:#eaf2fa;z-index:1}
+ .directory-screen .scroll{max-height:calc(var(--legacy-vh, 1vh) * 52);overflow:auto;border:1px solid #d6e1eb;border-radius:9px}
+ .directory-edit-content .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .catalog-editor .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .car-card{padding:22px}
+ .car-card-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px}
+ .car-tabs{overflow:visible;gap:8px}
+ .car-tabs button{font-size:14px;padding:12px 20px}
+ .car-documents,.car-document-editor,.car-ocr{grid-column:1/-1}
+ .car-doc-table{min-width:0}
+ .car-doc-form{max-width:920px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .car-doc-form .car-field{grid-template-columns:140px minmax(0,1fr)}
+ .car-catalog-controls{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .car-doc-extra{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .journal-controls{max-width:480px}
+ #driverJournal .driver-table th,#driverJournal .driver-table td{font-size:14px;padding:12px 15px}
+ .journal-modal{width:90vw;max-width:850px;width:min(90vw,850px)}
+ .waybill-fields{grid-template-columns:minmax(160px,32%) minmax(0,1fr)}
+ .sheet-form{max-width:620px}
+ .sheet-row{grid-template-columns:230px 320px}
+ .sheet-row input,.sheet-row select{width:320px}
+}
+.catalog-child{margin:16px 0 20px;padding:14px;border:1px solid #bfd2e2;border-radius:11px;background:#f2f7fb}.catalog-child.hidden{display:none}.catalog-child .directory-table-head{gap:10px}.catalog-child .directory-table-head h4{margin:8px 0;font-size:16px}.catalog-child .directory-table-head button{margin:0}.catalog-child .catalog-editor{background:#fff}.catalog-child .scroll{max-height:320px;overflow:auto}.catalog-makes-table td input{min-width:145px}.catalog-makes-table td:last-child{white-space:nowrap}.catalog-makes-table td:last-child button{font-size:13px;padding:8px 10px} .catalog-makes-table tbody tr[role=button]{cursor:pointer}.catalog-makes-table tbody tr.make-selected td{background:#dceeff;box-shadow:inset 0 0 0 1px #bfd9ee}.make-bottom-actions{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 4px}.make-bottom-actions button{font-size:13px;margin:0;padding:9px 11px}@media(min-width:900px){.make-bottom-actions{justify-content:flex-start}}
+/* Common registry framework, used by all directory screens. */
+.directory-screen{--registry-line:#d4e1ed;--registry-head:#e9f1f8;--registry-select:#e1f0ff}
+.directory-screen.active{display:flex;flex-direction:column;gap:10px;min-width:0}
+.directory-screen .directory-table-head{min-height:43px;gap:14px;border-bottom:1px solid var(--registry-line);padding-bottom:9px}
+.directory-screen .directory-table-head h3{font-size:18px;font-weight:700;margin:0;min-width:0}
+.directory-screen .directory-table-head .muted{margin-left:auto;white-space:nowrap}
+.directory-screen .registry-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:3px 0 6px}
+.directory-screen .registry-toolbar input[type=search]{width:100%;max-width:360px;width:min(100%,360px);min-width:180px;flex:1 1 200px;min-height:40px}
+.directory-screen .registry-toolbar button{margin:0;padding:9px 12px;font-size:13px;min-height:40px}
+.directory-screen .registry-toolbar .registry-close{margin-left:auto}
+.directory-screen>.scroll{border:1px solid var(--registry-line);border-radius:8px;max-height:calc(var(--legacy-vh, 1vh) * 52);overflow:auto;background:#fff}
+.directory-screen .directory-data{border-collapse:separate;border-spacing:0}
+.directory-screen .directory-data thead th{background:var(--registry-head);border-bottom:2px solid #bfd0df;position:-webkit-sticky;position:sticky;top:0;z-index:2;font-weight:700}
+.directory-screen .directory-data tbody tr:nth-child(even) td{background:#f8fbfe}
+.directory-screen .directory-data tbody tr:hover td{background:#edf6ff}
+.directory-screen .directory-data tbody tr.make-selected td{background:var(--registry-select)}
+.directory-screen>.directory-edit{margin-top:4px;background:#fbfdff}
+.directory-screen>.directory-edit summary{padding:5px;font-size:14px}
+.directory-screen>.muted{margin:2px 0}
+.directory-screen .registry-no-results{padding:12px;color:#637083}
+@media(max-width:899px){
+ .directory-screen .directory-table-head h3{font-size:16px}
+ .directory-screen .registry-toolbar{gap:6px}
+ .directory-screen .registry-toolbar input[type=search]{flex-basis:100%;width:100%}
+ .directory-screen .registry-toolbar button{flex:1 1 auto}
+ .directory-screen .registry-toolbar .registry-close{margin-left:0}
+ .directory-screen>.scroll{max-height:calc(var(--legacy-vh, 1vh) * 50)}
+ .directory-screen .directory-data th,.directory-screen .directory-data td{padding:9px 8px}
+}
+@media(min-width:900px){
+ .directory-screen>.scroll{max-height:calc(var(--legacy-vh, 1vh) * 58)}
+ .directory-screen .registry-toolbar input[type=search]{flex:0 1 390px}
+ .directory-screen .directory-table-head h3{font-size:20px}
+}
+
+/* Dedicated tablet mode: touch-size controls with workstation-style tables. */
+@media(min-width:650px) and (max-width:1199px){
+ body{font-size:15px}
+ header{padding:12px 20px}
+ .app-topline h1{font-size:23px}
+ .main-nav{display:flex;max-width:none;gap:10px;margin-top:10px}
+ .main-nav .nav-dropdown{flex:0 1 195px;min-width:0}
+ .main-nav .nav-dropdown summary{min-height:48px;padding:11px 13px;justify-content:space-between;font-size:15px}
+ .main-nav .nav-dropdown-list{min-width:215px;max-height:calc(var(--legacy-vh, 1vh) * 65);overflow-y:auto}
+ main{width:100%;max-width:1199px;padding:15px 18px}
+ .panel{padding:18px 20px;border-radius:12px}
+ .directory-menu{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:10px}
+ .directory-menu button{padding:12px 10px;font-size:14px;min-height:50px}
+ .directory-screen .registry-toolbar input[type=search]{flex:1 1 220px;width:auto}
+ .directory-screen>.scroll{max-height:calc(var(--legacy-vh, 1vh) * 55);overflow:auto}
+ .directory-data{min-width:600px}
+ .directory-data th,.directory-data td{font-size:13px;padding:11px 9px}
+ .directory-edit-content .grid,.catalog-editor .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .car-card{padding:16px}
+ .car-card-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+ .car-tabs{gap:5px;overflow-x:auto}
+ .car-tabs button{font-size:14px;padding:11px 14px}
+ .car-catalog-controls{grid-column:1/-1}
+ .car-doc-form{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .car-doc-form .car-field{grid-template-columns:1fr}
+ .car-documents,.car-document-editor,.car-ocr{grid-column:1/-1}
+ .car-doc-table{min-width:790px}
+ .journal-controls{max-width:500px}
+ #driverJournal .driver-table th,#driverJournal .driver-table td{font-size:13px;padding:11px 10px}
+ .journal-modal{width:92vw;max-width:720px;width:min(92vw,720px)}
+ button,input,select,textarea{min-height:44px}
+}
+@media(min-width:650px) and (max-width:1199px) and (orientation:landscape){
+ .directory-menu{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .car-card-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .catalog-editor .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* iPhone viewport containment: scroll data regions rather than the entire application. */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+header,main,.foot{box-sizing:border-box;width:100%;max-width:100%}
+main{min-width:0}
+.panel,.directory-screen,.directory-screen.active,.directory-edit,.catalog-editor,.car-card,.car-card-fields,.detail,.scroll,.registry-toolbar{min-width:0;max-width:100%;box-sizing:border-box}
+.scroll,.directory-screen>.scroll,.car-doc-table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.directory-screen>.scroll .directory-data{width:-webkit-max-content;width:max-content;min-width:100%}
+.directory-screen .registry-toolbar>*{max-width:100%;box-sizing:border-box}
+input,select,textarea{max-width:100%}
+@media(max-width:649px){
+ header{padding-left:10px;padding-right:10px}
+ .app-topline{min-width:0;gap:7px}
+ .app-topline h1{font-size:18px;white-space:nowrap;min-width:0;flex:0 1 auto}
+ .interface-mode{font-size:10px;padding:5px 6px;flex:0 0 auto}
+ .app-exit-button{min-width:40px;width:40px;padding:4px;flex:0 0 40px}
+ .main-nav{width:100%;min-width:0}
+ .main-nav .nav-dropdown{min-width:0}
+ .main-nav .nav-dropdown-list{box-sizing:border-box;min-width:0;width:250px;max-width:calc(100vw - 24px);width:min(250px,calc(100vw - 24px));max-width:calc(100vw - 24px)}
+ .main-nav .nav-dropdown:nth-child(2) .nav-dropdown-list{left:50%;right:auto;transform:translateX(-50%)}
+ .main-nav .nav-dropdown:last-child .nav-dropdown-list{left:auto;right:0;transform:none}
+ main{padding-left:8px;padding-right:8px}
+ .panel{padding:10px}
+ .grid,.directory-edit-content .grid,.catalog-editor .grid,.car-card-fields{grid-template-columns:minmax(0,1fr)}
+ .journal-head{min-width:0}
+ .journal-head h2{min-width:0;font-size:17px}
+ .journal-head button{margin-right:0;padding:10px 9px;font-size:13px}
+ .journal-controls{min-width:0;grid-template-columns:78px minmax(0,1fr)}
+ .journal-month{min-width:0}
+ .journal-month>*{min-width:0}
+ .sheet-form{max-width:100%}
+ .sheet-row{grid-template-columns:minmax(0,42%) minmax(0,1fr);max-width:100%}
+ .sheet-row input,.sheet-row select{width:100%;min-width:0}
+ .sheet-row label{min-width:0;white-space:normal}
+ .directory-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .car-doc-form .car-field{grid-template-columns:minmax(90px,38%) minmax(0,1fr)}
+ .car-catalog-controls{grid-template-columns:minmax(0,1fr)}
+ .car-doc-table-wrap{max-width:100%}
+ .car-document-row{min-width:0}
+ .car-document-row strong,.car-document-row small{overflow-wrap:break-word;overflow-wrap:anywhere}
+ .registry-toolbar input[type=search]{min-width:0;width:100%}
+ .make-bottom-actions{max-width:100%;flex-wrap:wrap}
+}
+@media(max-width:360px){
+ .app-topline h1{font-size:16px}
+ .interface-mode{font-size:9px;padding:4px}
+ .main-nav .nav-dropdown summary{font-size:12px;padding-left:2px;padding-right:2px}
+ .journal-head h2{font-size:16px}
+}
+
+/* Unified document/journal window shell: driver journal first. */
+#driverJournal{min-width:0;overflow:hidden}
+#driverJournal .journal-window-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0;border-bottom:1px solid #d6e1eb;padding-bottom:9px;margin-bottom:10px}
+#driverJournal .journal-window-title h2{margin:0;font-size:18px;min-width:0;overflow-wrap:break-word;overflow-wrap:anywhere}
+#driverJournal .journal-window-close{margin:0;background:#e9eef4;color:#23394e;min-width:38px;width:38px;height:38px;min-height:38px;padding:0;flex-shrink:0;font-size:24px}
+#driverJournal .driver-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex-shrink:0;padding:7px;background:#edf3fa;border-radius:9px;margin-bottom:9px}
+#driverJournal .driver-actions button{margin:0;min-width:38px;min-height:38px;width:38px;height:38px;padding:4px;font-size:18px;line-height:1;background:#fff;border:1px solid #c7d8e8;color:#1b527c}
+#driverJournal .driver-actions button:active{background:#d5e7f7}
+#driverJournal .driver-actions button svg{display:block;margin:auto;width:18px;height:18px}
+#driverJournal .driver-actions .driver-search-clear{background:#f9fbfe;color:#536b7c}
+#driverJournal .driver-actions .driver-search-clear:focus,#driverJournal .driver-actions .driver-search-icon:focus{outline:2px solid #1766a4;outline-offset:2px}
+#driverJournal .driver-search-box[hidden]{display:none!important}
+#driverJournal .driver-search-box{position:relative;display:flex;align-items:center;flex:1 1 170px;min-width:0;max-width:100%}
+#driverJournal #driverJournalSearch{width:100%;flex:1 1 auto;min-width:0;min-height:41px;background:white;font-size:14px;padding:8px 48px 8px 10px}
+#driverJournal #driverJournalSearch::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+#driverJournal .driver-actions .driver-search-box .driver-search-clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:32px;min-width:32px;height:32px;min-height:32px;padding:4px;margin:0;border:0;border-radius:6px;background:transparent;color:#526b7f}
+#driverJournal .driver-actions .driver-search-box .driver-search-clear:active{background:#e5edf5}
+#driverJournal .driver-journal-filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex-shrink:0}
+#driverJournal .driver-journal-filters .journal-controls{flex:1 1 250px;min-width:0;max-width:450px;margin:5px 0 10px}
+#driverJournal .scroll{border:1px solid #d7e2eb;border-radius:8px}
+#driverRows tr[hidden]{display:none!important}
+@media(max-width:649px){
+ #driverJournal .journal-window-title h2{font-size:16px}
+ #driverJournal .driver-actions{gap:4px;padding:5px}
+ #driverJournal .driver-actions button{min-width:38px;width:38px;min-height:38px;height:38px;font-size:18px}
+ #driverJournal .driver-search-box{flex:1 1 100%;width:100%}
+ #driverJournal #driverJournalSearch{width:100%;min-height:40px}
+ #driverJournal .driver-journal-filters .journal-controls{flex:1 1 100%;max-width:100%;margin:2px 0}
+}
+
+/* Keep application footer anchored to the visible viewport across Safari browser chrome changes. */
+body{box-sizing:border-box;padding-bottom:var(--allo-footer-height,56px)}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:180;box-sizing:border-box;width:100%;margin:0;max-width:none;flex-shrink:0;background:#f3f5f8}
+main{min-height:0;min-width:0}
+
+/* Compact record-driven car/month selectors in driver journal. */
+#driverJournal .driver-journal-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:8px;gap:8px;align-items:end}
+#driverJournal .driver-journal-filters .journal-controls{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0;max-width:none;flex:none;margin:2px 0 9px}
+#driverJournal .driver-journal-filters .journal-controls label{font-size:12px;color:#536375}
+#driverJournal #journalCar{min-width:0;min-height:38px;height:38px;padding:6px 8px;font-size:14px}
+#driverJournal .journal-month{display:flex;align-items:center;gap:3px;min-width:0}
+#driverJournal .journal-month button{flex:0 0 32px;width:32px;min-width:32px;height:38px;min-height:38px;padding:0;margin:0;font-size:20px}
+#driverJournal .journal-month button:disabled{opacity:.35;cursor:default}
+#driverJournal #journalMonthSelect{min-width:0;width:100%;flex:1 1 auto;min-height:38px;height:38px;padding:5px 4px;font-size:13px;text-align:center}
+@media(min-width:650px){#driverJournal .driver-journal-filters{grid-template-columns:minmax(150px,260px) minmax(180px,250px);justify-content:start;gap:14px}}
+
+/* Reserved strip for future journal actions below the table and above the fixed footer. */
+#driverJournal .driver-journal-bottom-slot{flex:0 0 52px;min-height:52px;box-sizing:border-box;margin-top:8px;border-top:1px solid #d8e3ed;display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+#driverJournal .driver-journal-bottom-slot:empty{background:transparent}
+#driverJournal .driver-journal-bottom-slot button{flex:0 0 auto;margin:0;min-height:38px}
+@media(min-width:650px){#driverJournal .driver-journal-bottom-slot{flex-basis:56px;min-height:56px}}
+
+/* Totals beneath their respective journal columns, without text labels. */
+#driverJournal .driver-table tfoot td{position:-webkit-sticky;position:sticky;bottom:0;z-index:3;background:#d8e9dc;color:#183d2c;font-weight:800;border-top:3px solid #6d9876;box-shadow:0 -2px 4px #183d2c20;padding:12px 5px;white-space:nowrap}
+#driverJournal .driver-table tfoot td:first-child{text-align:center}
+#driverJournal .driver-table tfoot td:not(:first-child){text-align:right}
+#driverJournal .driver-journal-bottom-slot:empty{display:none}
+/* Tablet and desktop: complete column names, compact natural-width tables. */
+.journal-header-full{display:none}
+@media(min-width:650px){
+ #driverJournal .journal-header-short{display:none}
+ #driverJournal .journal-header-full{display:inline}
+ #driverJournal .driver-table{width:-webkit-max-content;width:max-content;min-width:0;max-width:none;table-layout:auto}
+ #driverJournal .driver-table th,#driverJournal .driver-table td{white-space:nowrap}
+ #driverJournal .scroll{overflow-x:auto}
+ .directory-screen .directory-data{width:-webkit-max-content;width:max-content;min-width:0;max-width:none;table-layout:auto}
+ .directory-screen>.scroll{overflow-x:auto}
+}
+
+/* Larger text on tablet and desktop; phone layout remains unchanged. */
+@media(min-width:650px){
+ body{font-size:16px}
+ #driverJournal .driver-table thead th,
+ #driverJournal .driver-table tbody td{font-size:17px;line-height:1.45;padding:12px 14px}
+ #driverJournal .driver-table tfoot td{font-size:18px;line-height:1.45;padding:13px 14px}
+ #driverJournal .journal-window-title h2{font-size:21px}
+ #driverJournal .driver-journal-filters label{font-size:15px}
+ #driverJournal #journalCar,#driverJournal #journalMonthSelect{font-size:16px}
+ .directory-screen .directory-data th,.directory-screen .directory-data td{font-size:16px;line-height:1.4}
+ .directory-screen .directory-table-head h3{font-size:21px}
+ .main-nav .nav-dropdown summary{font-size:16px}
+ .main-nav .nav-dropdown-list button{font-size:16px}
+}
+
+/* Vehicle list: same compact journal interface as waybills. */
+#dir-cars .cars-journal-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px;background:#edf3fa;border-radius:9px}
+#dir-cars .cars-journal-actions button{margin:0;width:40px;height:40px;min-width:40px;min-height:40px;padding:4px;font-size:21px;line-height:1;background:#fff;border:1px solid #c7d8e8;color:#1b527c;border-radius:9px}
+#dir-cars .cars-journal-actions button:active{background:#d5e7f7}
+#dir-cars .cars-journal-filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+#dir-cars .cars-journal-filters label{font-size:13px;font-weight:600;flex:1 1 190px;min-width:180px;max-width:330px}
+#dir-cars .cars-journal-filters input,#dir-cars .cars-journal-filters select{margin-top:5px;width:100%;box-sizing:border-box}
+#dir-cars>.scroll{flex:0 1 auto;max-height:calc(var(--legacy-vh, 1vh) * 55)}
+#dir-cars .directory-data{width:-webkit-max-content;width:max-content;min-width:0;table-layout:auto}
+#dir-cars .directory-data tr[data-car-id]{cursor:pointer}
+#dir-cars .directory-data tr.cars-journal-selected td{background:#dceeff!important;font-weight:700}
+#dir-cars .directory-data tr.cars-journal-selected td:first-child{box-shadow:inset 4px 0 #2379bc}
+#dir-cars .directory-edit{margin-top:8px}
+@media(min-width:650px){#dir-cars .directory-data th,#dir-cars .directory-data td{font-size:16px;padding:12px 14px}}
+
+/* One icon system for waybill journal and automobile directory, all breakpoints. */
+#driverJournal .driver-actions button:not(.driver-search-clear),
+#dir-cars .cars-journal-actions button{
+ box-sizing:border-box;flex:0 0 42px;width:42px;min-width:42px;max-width:42px;
+ height:42px;min-height:42px;max-height:42px;padding:9px;margin:0;
+ display:inline-flex;align-items:center;justify-content:center;
+ font-size:22px;line-height:1;border-radius:9px;
+}
+#driverJournal .driver-actions button svg,
+#dir-cars .cars-journal-actions button svg{
+ display:block;flex:0 0 22px;width:22px;min-width:22px;
+ height:22px;min-height:22px;stroke-width:2;
+}
+@media(max-width:649px){
+ #driverJournal .driver-actions button:not(.driver-search-clear),
+ #dir-cars .cars-journal-actions button{width:42px;min-width:42px;max-width:42px;height:42px;min-height:42px;max-height:42px}
+}
+.compact-waybill-edit .sheet-form{max-width:460px;margin:8px 0}.compact-waybill-edit .sheet-row{grid-template-columns:minmax(118px,42%) minmax(0,1fr);gap:8px;margin:4px 0}.compact-waybill-edit .sheet-row label{font-size:13px}.compact-waybill-edit .sheet-row input{width:100%;max-width:100%;height:36px;min-height:36px;padding:5px 9px;font-size:15px;border-radius:7px}.compact-waybill-edit .sheet-form h3{font-size:17px;margin:12px 0 5px}.compact-waybill-edit #editEntryInfo{font-size:12px;margin:5px 0 8px}.compact-waybill-edit .journal-head h2{font-size:19px}@media(max-width:420px){.compact-waybill-edit .sheet-row{grid-template-columns:42% minmax(0,1fr)}.compact-waybill-edit .sheet-row label{font-size:12px}} </style><style>
+.sheet-picker{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(12,30,49,.52);z-index:300;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}
+.sheet-picker.hidden{display:none}
+.sheet-picker-panel{width:100%;max-width:480px;width:min(100%,480px);max-height:85vh;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:18px;background:white;color:#17334e;border-radius:14px;box-shadow:0 12px 40px #0004;box-sizing:border-box}
+.sheet-picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sheet-picker-head h3{margin:0}.sheet-picker-head button{font-size:22px}
+.sheet-picker-results{overflow:auto;min-height:80px;max-height:55vh;border:1px solid #d4e0ec;border-radius:8px}
+.sheet-picker-result{display:block;width:100%;padding:12px;text-align:left;border:0;border-bottom:1px solid #e4eaf1;background:#fff;color:#17334e;border-radius:0}
+.sheet-picker-result:hover,.sheet-picker-result:focus{background:#e6f2ff}
+.sheet-picker-result small{display:block;color:#62758a;margin-top:4px}
+.sheet-picker-footer{display:flex;justify-content:flex-end}
+#vehiclePickButton,#driverPickButton{width:100%;text-align:left;min-height:44px}
+</style><style>
+.compact-waybill-edit{padding:10px 12px!important}
+.compact-waybill-edit .journal-head{margin:0 0 5px}
+.compact-waybill-edit .journal-head h2{font-size:18px}
+.compact-waybill-edit .journal-head button{padding:3px 12px;min-height:30px}
+.compact-waybill-edit .edit-identity{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:13px;font-weight:600;color:#36536c;margin:3px 0 7px}
+.compact-waybill-edit .sheet-form{max-width:460px;margin:0}
+.compact-waybill-edit .sheet-row{grid-template-columns:40% minmax(0,1fr);gap:8px;margin:3px 0}
+.compact-waybill-edit .sheet-row label{font-size:13px}
+.compact-waybill-edit .sheet-row input{height:32px;min-height:32px;padding:3px 8px;font-size:15px;border-radius:6px}
+.compact-waybill-edit .edit-subhead{font-weight:700;font-size:14px;margin:8px 0 3px;display:flex;justify-content:space-between;max-width:460px}
+.compact-waybill-edit .edit-subhead span{font-weight:400;color:#526579;font-size:12px}
+.compact-waybill-edit .edit-results{display:flex;gap:8px 18px;flex-wrap:wrap;margin:7px 0;font-size:13px}
+.compact-waybill-edit #editCalc{font-size:11px;margin:3px 0}
+.compact-waybill-edit .edit-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.compact-waybill-edit .edit-actions button{padding:7px 10px;min-height:34px;font-size:13px}
+</style><style>.journal-modal .waybill-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:6px;gap:6px;margin-top:12px}.journal-modal .waybill-actions button{min-width:0;width:100%;padding:9px 3px;font-size:13px;white-space:nowrap}@media(max-width:360px){.journal-modal .waybill-actions button{font-size:12px;padding:8px 2px}}</style><style>.closed-waybill-mark{display:inline-block;color:#15803d;font-weight:800;font-size:1.1em;margin-left:3px;vertical-align:baseline}</style><style>.journal-detail-top{display:flex;align-items:center;gap:6px}.journal-detail-top strong{flex:1;min-width:0}.waybill-nav{display:inline-flex;gap:4px;flex-shrink:0}.waybill-nav button{min-width:32px;width:32px;height:32px;padding:0;font-size:25px;line-height:1;border-radius:7px}.waybill-nav button:disabled{opacity:.3;cursor:default}</style><style>.journal-detail-top .waybill-edge-arrow{flex:0 0 32px;min-width:32px;width:32px;height:32px;padding:0;font-size:25px;line-height:1;border-radius:7px}.journal-detail-top .waybill-edge-arrow:disabled{opacity:.3;cursor:default}.journal-detail-top strong{text-align:center}</style><style>.journal-detail-top{display:flex;align-items:center;gap:8px}.journal-detail-top .journal-detail-close{margin-left:auto}.waybill-preview-title{text-align:center;font-size:17px;font-weight:700;margin:5px 0 12px;line-height:1.3}</style><style>.waybill-bottom-nav{display:flex;justify-content:space-between;gap:12px;margin-top:12px}.waybill-bottom-nav .waybill-edge-arrow{flex:0 0 48px;width:48px;height:38px;min-width:48px;padding:0;font-size:26px;line-height:1;border-radius:8px}.waybill-bottom-nav .waybill-edge-arrow:disabled{opacity:.3;cursor:default}</style><style>.waybill-unified-actions{display:flex;align-items:stretch;gap:4px;margin-top:12px;width:100%;flex-wrap:nowrap}.waybill-unified-actions button{flex:1 1 0;min-width:0;width:auto;padding:9px 2px;font-size:13px;font-size:clamp(10px,2.8vw,13px);white-space:nowrap;border-radius:7px}.waybill-unified-actions .waybill-edge-arrow{flex:0 0 34px;width:34px;min-width:34px;padding:3px 0;font-size:25px;line-height:1}.waybill-unified-actions button:disabled{opacity:.3}</style><style>.journal-modal .waybill-unified-actions{display:grid!important;grid-template-columns:34px repeat(3,minmax(0,1fr)) 34px!important;grid-gap:4px!important;gap:4px!important;align-items:stretch!important;flex-wrap:nowrap!important}.journal-modal .waybill-unified-actions>button{display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:8px 1px!important;font-size:13px!important;font-size:clamp(10px,2.8vw,13px)!important;white-space:nowrap!important}.journal-modal .waybill-unified-actions>.waybill-edge-arrow{font-size:25px!important;padding:2px!important}.journal-modal .waybill-unified-actions>button:disabled{opacity:.3}</style><style>.journal-modal .waybill-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}.journal-modal .waybill-title-row strong{font-size:21px;font-size:clamp(16px,4.4vw,21px);text-align:left;flex:1;min-width:0}.journal-modal .waybill-title-row .journal-detail-close{flex:0 0 40px;margin:0;padding:0;min-width:40px;min-height:40px}.journal-modal .waybill-unified-actions{display:grid!important;grid-template-columns:38px repeat(3,minmax(0,1fr)) 38px!important;grid-gap:6px!important;gap:6px!important}.journal-modal .waybill-unified-actions.waybill-nav-only{grid-template-columns:1fr 1fr!important}.journal-modal .waybill-unified-actions>button{display:flex!important;align-items:center;justify-content:center;min-height:42px!important;padding:7px 2px!important}.journal-modal .waybill-unified-actions>button svg{width:22px;height:22px;flex-shrink:0}</style><style>.journal-modal .waybill-unified-actions{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-gap:8px!important;gap:8px!important;width:100%;margin-top:16px}.journal-modal .waybill-unified-actions.waybill-nav-only{grid-template-columns:repeat(5,minmax(0,1fr))!important}.journal-modal .waybill-unified-actions.waybill-nav-only>button:last-child{grid-column:5}.journal-modal .waybill-unified-actions>button{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;max-width:none!important;height:46px!important;min-height:46px!important;max-height:46px!important;padding:0!important;margin:0!important;border-radius:10px!important;font-size:25px!important;line-height:1!important;box-shadow:none!important;transition:filter .15s ease,transform .15s ease}.journal-modal .waybill-unified-actions>button svg{width:22px!important;height:22px!important}.journal-modal .waybill-unified-actions>button:active:not(:disabled){filter:brightness(.9);transform:scale(.97)}.journal-modal .waybill-unified-actions>button:disabled{opacity:.35!important}.journal-modal .waybill-title-row{margin-bottom:12px}</style><style>.open-waybill-mark{display:inline-block;color:#c62828;font-weight:800;font-size:1.1em;margin-left:3px;vertical-align:baseline}</style><style>
+#journalDetail.journal-modal{background:linear-gradient(155deg,#1d2b40 0%,#111b2d 100%)!important;color:#edf5ff!important;border:1px solid #35465c!important;border-radius:20px!important;box-shadow:0 18px 45px #07111e80!important;padding:18px!important}
+#journalDetail .waybill-title-row{margin-bottom:14px!important}
+#journalDetail .waybill-title-row strong{color:#f5f8ff!important;letter-spacing:-.35px}
+#journalDetail .journal-detail-close{color:#d4e1ef!important;background:#354458!important;border:1px solid #526277!important;border-radius:50%!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;font-size:26px!important}
+#journalDetail .waybill-fields{display:flex!important;flex-direction:column!important;gap:7px!important;margin:0 0 15px!important}
+#journalDetail .waybill-info-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;grid-gap:8px;gap:8px;min-height:44px;padding:8px 11px;border:1px solid #43546a;border-radius:11px;background:#ffffff0b;box-sizing:border-box}
+#journalDetail .waybill-label,#journalDetail .waybill-value{border:0!important;padding:0!important;min-width:0!important}
+#journalDetail .waybill-label{display:flex;align-items:center;gap:9px;color:#d6e1ed!important;font-size:14px!important;font-size:clamp(11px,3.2vw,14px)!important;font-weight:500!important;line-height:1.2}
+#journalDetail .waybill-field-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;color:#83b6d5;font-size:17px}
+#journalDetail .waybill-value{color:#f2f7ff!important;font-size:15px!important;font-size:clamp(12px,3.4vw,15px)!important;font-weight:600!important;text-align:right!important;white-space:nowrap;overflow-wrap:normal!important;font-variant-numeric:tabular-nums}
+#journalDetail .waybill-value-accent{color:#8ddce9!important}
+#journalDetail .waybill-unified-actions{gap:8px!important;margin-top:12px!important}
+#journalDetail .waybill-unified-actions>button{height:46px!important;min-height:46px!important;max-height:46px!important;border-radius:11px!important;border:1px solid #56708d!important;background:linear-gradient(145deg,#277db7,#2155a2)!important;color:#fff!important}
+#journalDetail .waybill-unified-actions>.waybill-edge-arrow{background:#344359!important;border-color:#4c5d73!important}
+#journalDetail .waybill-unified-actions>.danger{background:linear-gradient(145deg,#a33c51,#7e2438)!important;border-color:#ae5264!important}
+#journalDetail .waybill-unified-actions>button:disabled{opacity:.32!important}
+@media(max-width:390px){#journalDetail.journal-modal{padding:14px!important}#journalDetail .waybill-info-row{padding:8px 9px}#journalDetail .waybill-label{gap:6px!important}}
+</style><style>.waybill-input-choice{display:flex;align-items:center;gap:7px;margin:8px 0 12px;flex-wrap:wrap}.waybill-input-choice span{font-size:13px;color:#566476;margin-right:3px}.waybill-input-choice button{padding:7px 13px;border-radius:9px;background:#e9eff5;color:#20354b;border:1px solid #cad7e4;font-size:14px}.waybill-input-choice button.selected-input-mode{background:#225a83;color:white;border-color:#225a83}</style><style id="unified-light-waybill-style">
+/* Unified light waybill presentation: viewing, creating and editing. */
+#journalDetail.journal-modal{background:#f1f6fa!important;color:#182334!important;box-shadow:0 12px 32px #10233533!important}
+#journalDetail .waybill-info-row{display:grid!important;grid-template-columns:minmax(0,48%) minmax(0,1fr)!important;align-items:center!important;grid-gap:10px!important;gap:10px!important;min-height:43px!important;padding:8px 0!important;border:0!important;border-bottom:1px solid #d6e0e9!important;border-radius:0!important;background:transparent!important}
+#journalDetail .waybill-label{color:#4b5d70!important;font-size:14px!important;font-weight:600!important}
+#journalDetail .waybill-field-icon{color:#527f9e!important}
+#journalDetail .waybill-value{color:#182334!important;text-align:left!important;font-size:15px!important;font-weight:500!important;white-space:normal!important;overflow-wrap:break-word!important;overflow-wrap:anywhere!important}
+#journalDetail .waybill-value-accent{color:#1766a4!important}
+#journalDetail .waybill-unified-actions>button{background:#1766a4!important;border:1px solid #1766a4!important;border-radius:9px!important;color:white!important}
+#journalDetail .waybill-unified-actions>.waybill-edge-arrow{background:#e9eef4!important;border-color:#cbd3de!important;color:#23394e!important}
+#journalDetail .waybill-unified-actions>.danger{background:#a33c51!important;border-color:#a33c51!important}
+#driver .sheet-form,#entryEdit .sheet-form{max-width:550px;width:100%;margin:12px 0 16px}
+#driver .sheet-row,#entryEdit .sheet-row{grid-template-columns:minmax(0,48%) minmax(0,1fr);gap:10px;min-height:43px;margin:0;padding:7px 0;border-bottom:1px solid #d6e0e9}
+#driver .sheet-row label,#entryEdit .sheet-row label{font-size:14px;color:#4b5d70;white-space:normal;overflow-wrap:break-word;overflow-wrap:anywhere}
+#driver .sheet-row input,#driver .sheet-row select,#entryEdit .sheet-row input,#entryEdit .sheet-row select{width:100%;max-width:100%;font-size:15px}
+#driver .sheet-form input[readonly],#entryEdit .sheet-form input[readonly]{background:#edf1f5}
+@media(max-width:390px){#journalDetail .waybill-info-row{grid-template-columns:minmax(0,48%) minmax(0,1fr)!important;gap:7px!important}#journalDetail .waybill-label{font-size:13px!important}#journalDetail .waybill-value{font-size:14px!important}#driver .sheet-row,#entryEdit .sheet-row{gap:7px}#driver .sheet-row label,#entryEdit .sheet-row label{font-size:13px}}
+</style><style id="approved-waybill-reference">
+#journalDetail.journal-modal{background:#f0f4fa!important;color:#192638!important;border:0!important;border-radius:22px!important;padding:30px!important;padding:clamp(18px,4vw,30px)!important;max-width:760px!important}
+#journalDetail .waybill-title-row{margin-bottom:26px!important;align-items:center!important}
+#journalDetail .waybill-title-row strong{color:#192638!important;font-size:28px!important;font-size:clamp(24px,3.7vw,32px)!important;letter-spacing:0!important;line-height:1.2!important}
+#journalDetail .journal-detail-close{background:transparent!important;border:0!important;border-radius:0!important;color:#465b72!important;font-size:38px!important;width:46px!important;height:46px!important}
+#journalDetail .waybill-fields{gap:0!important;margin-bottom:24px!important}
+#journalDetail .waybill-info-row{display:grid!important;grid-template-columns:minmax(0,46%) minmax(0,1fr)!important;grid-gap:20px!important;gap:20px!important;min-height:62px!important;padding:14px 0!important;border:0!important;border-bottom:1px solid #d2dce7!important;border-radius:0!important;background:transparent!important}
+#journalDetail .waybill-label{display:block!important;color:#516275!important;font-size:18px!important;font-size:clamp(16px,2.4vw,21px)!important;font-weight:650!important;line-height:1.35!important}
+#journalDetail .waybill-field-icon{display:none!important}
+#journalDetail .waybill-value,#journalDetail .waybill-value-accent{color:#192638!important;text-align:left!important;font-size:20px!important;font-size:clamp(17px,2.6vw,22px)!important;font-weight:450!important;white-space:normal!important;overflow-wrap:break-word!important;overflow-wrap:anywhere!important}
+#journalDetail .waybill-unified-actions{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-gap:10px!important;gap:10px!important;margin-top:24px!important}
+#journalDetail .waybill-unified-actions>button{height:70px!important;max-height:none!important;border-radius:15px!important;background:#196aa7!important;border:0!important;color:white!important}
+#journalDetail .waybill-unified-actions>.waybill-edge-arrow{background:#196aa7!important;color:white!important}
+#journalDetail .waybill-unified-actions>.danger{background:#a03948!important}
+#journalDetail .waybill-unified-actions>button:disabled{opacity:.35!important}
+#journalDetail .waybill-unified-actions>button svg{width:30px!important;height:30px!important}
+@media(max-width:520px){#journalDetail.journal-modal{padding:18px!important;border-radius:19px!important}#journalDetail .waybill-info-row{grid-template-columns:minmax(0,46%) minmax(0,1fr)!important;gap:12px!important;min-height:55px!important;padding:12px 0!important}#journalDetail .waybill-label{font-size:15px!important}#journalDetail .waybill-value{font-size:16px!important}#journalDetail .waybill-unified-actions{gap:7px!important}#journalDetail .waybill-unified-actions>button{height:55px!important}}
+</style><style id="compact-waybill-iphone">
+@media(max-width:600px){
+#journalDetail.journal-modal{width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;max-height:calc(calc(var(--legacy-vh, 1vh) * 100) - 28px)!important;overflow-y:auto!important;overscroll-behavior:contain;padding:14px 17px 18px!important;border-radius:18px!important;box-sizing:border-box!important}
+#journalDetail .waybill-title-row{margin-bottom:9px!important}
+#journalDetail .waybill-title-row strong{font-size:25px!important;font-size:clamp(20px,5.4vw,25px)!important;line-height:1.18!important}
+#journalDetail .journal-detail-close{width:36px!important;height:36px!important;font-size:30px!important;flex-shrink:0!important}
+#journalDetail .waybill-fields{margin-bottom:10px!important}
+#journalDetail .waybill-info-row{min-height:0!important;padding:8px 0!important;gap:9px!important;grid-template-columns:minmax(0,46%) minmax(0,1fr)!important}
+#journalDetail .waybill-label{font-size:14px!important;font-size:clamp(12px,3.5vw,14px)!important;line-height:1.25!important}
+#journalDetail .waybill-value,#journalDetail .waybill-value-accent{font-size:15px!important;font-size:clamp(13px,3.8vw,15px)!important;line-height:1.25!important}
+#journalDetail .waybill-unified-actions{gap:6px!important;margin-top:12px!important}
+#journalDetail .waybill-unified-actions>button{height:45px!important;min-height:45px!important;border-radius:11px!important;padding:4px!important}
+#journalDetail .waybill-unified-actions>button svg{width:22px!important;height:22px!important}
+}
+</style><style>.test-environment-label{display:inline-flex!important;align-items:center;justify-content:center;cursor:default!important;font-weight:800!important;letter-spacing:.07em;color:#f8d76a!important;border-color:#f8d76a!important;font-size:14px!important;padding:0 10px!important;width:auto!important;min-width:68px!important}</style><style id="waybill-readable-columns">
+@media(max-width:600px){
+#journalDetail .waybill-info-row{grid-template-columns:minmax(0,60%) minmax(0,1fr)!important;gap:7px!important;padding:9px 0!important}
+#journalDetail .waybill-label{font-size:18px!important;font-size:clamp(15px,4.2vw,18px)!important;line-height:1.25!important}
+#journalDetail .waybill-value,#journalDetail .waybill-value-accent{font-size:20px!important;font-size:clamp(17px,4.6vw,20px)!important;line-height:1.25!important}
+#journalDetail .waybill-title-row strong{font-size:26px!important;font-size:clamp(21px,5.6vw,26px)!important}
+}
+</style><style id="waybill-unified-edit-create">
+#driver.panel,#entryEdit.panel{background:#f0f4fa!important;color:#192638!important;border-radius:20px!important}
+#driver>.journal-head,#entryEdit>.journal-head{margin-bottom:12px!important}
+#driver>.journal-head h2,#entryEdit>.journal-head h2{font-size:27px!important;font-size:clamp(22px,3.5vw,30px)!important;color:#192638!important;font-weight:750!important}
+#driver .sheet-form,#entryEdit .sheet-form{max-width:760px!important;width:100%!important;margin:10px 0 16px!important}
+#driver .sheet-row,#entryEdit .sheet-row{display:grid!important;grid-template-columns:minmax(0,60%) minmax(0,1fr)!important;grid-gap:8px!important;gap:8px!important;align-items:center!important;min-height:52px!important;padding:9px 0!important;margin:0!important;border-bottom:1px solid #d2dce7!important;background:transparent!important}
+#driver .sheet-row label,#entryEdit .sheet-row label{font-size:18px!important;font-size:clamp(16px,2.4vw,20px)!important;font-weight:650!important;color:#516275!important;line-height:1.25!important}
+#driver .sheet-row input,#driver .sheet-row select,#entryEdit .sheet-row input,#entryEdit .sheet-row select{font-size:20px!important;font-size:clamp(17px,2.6vw,21px)!important;color:#192638!important;min-width:0!important;width:100%!important;box-sizing:border-box!important}
+#driver .sheet-row input[readonly],#entryEdit .sheet-row input[readonly]{background:#e8eef4!important}
+@media(max-width:600px){
+#driver.panel,#entryEdit.panel{padding:15px!important}
+#driver .sheet-row,#entryEdit .sheet-row{min-height:48px!important;padding:7px 0!important;grid-template-columns:minmax(0,60%) minmax(0,1fr)!important;gap:7px!important}
+#driver .sheet-row label,#entryEdit .sheet-row label{font-size:18px!important;font-size:clamp(15px,4.2vw,18px)!important}
+#driver .sheet-row input,#driver .sheet-row select,#entryEdit .sheet-row input,#entryEdit .sheet-row select{font-size:20px!important;font-size:clamp(17px,4.6vw,20px)!important;padding:7px 5px!important}
+}
+</style><style id="waybill-shared-input-polish">
+#driver .sheet-form,#entryEdit .sheet-form{background:transparent!important}
+#driver .sheet-form h3,#entryEdit .edit-subhead{font-size:16px!important;color:#516275!important;margin:15px 0 5px!important}
+#driver .sheet-row input,#entryEdit .sheet-row input{border:1px solid #ccd8e4!important;border-radius:9px!important;background:#fff!important}
+#driver .sheet-row input:focus,#entryEdit .sheet-row input:focus{outline:2px solid #196aa7!important;outline-offset:1px!important}
+#driver .sheet-row input[readonly],#entryEdit .sheet-row input[readonly]{background:#e8eef4!important}
+</style><style id="waybill-edit-identity-unification">
+#entryEdit .waybill-identity{margin-bottom:0!important}
+#entryEdit .sheet-row output{font-size:20px;font-size:clamp(17px,2.6vw,21px);color:#192638;overflow-wrap:break-word;overflow-wrap:anywhere}
+#entryEdit .sheet-row label{margin:0!important}
+@media(max-width:600px){#entryEdit .sheet-row output{font-size:20px;font-size:clamp(17px,4.6vw,20px)}}
+</style><style id="unified-waybill-approved-layout">
+#entryEdit.unified-waybill-card{background:#f7f9fc!important;color:#1b2c3d!important;padding:16px 20px!important;border-radius:12px;max-width:1050px;margin:12px auto}
+#entryEdit .unified-card-columns{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-gap:22px;gap:22px;align-items:start}
+#entryEdit .unified-card-main,#entryEdit .unified-card-side{min-width:0}
+#entryEdit.unified-waybill-card .sheet-form{max-width:none!important;width:100%!important;margin:0!important}
+#entryEdit.unified-waybill-card .sheet-row{display:grid;grid-template-columns:minmax(0,55%) minmax(0,45%);align-items:center;grid-gap:10px;gap:10px;margin:7px 0}
+#entryEdit.unified-waybill-card .sheet-row label{font-size:16px!important;line-height:1.25}
+#entryEdit.unified-waybill-card .sheet-row input,#entryEdit.unified-waybill-card .sheet-row select{min-width:0;width:100%;height:42px;min-height:42px;font-size:17px!important}
+#entryEdit.unified-waybill-card .sheet-row output{font-size:17px!important;font-weight:600}
+#entryEdit.unified-waybill-card .journal-head h2{font-size:21px!important}
+#entryEdit .unified-card-heading{font-size:17px;font-weight:700;margin:16px 0 8px;color:#314a63;border-bottom:1px solid #d7e1ea;padding-bottom:5px}
+#entryEdit .unified-card-side .unified-card-heading{margin-top:0}
+#entryEdit .waybill-input-choice{margin:8px 0 12px}
+#entryEdit.unified-waybill-card .edit-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:16px;border-top:1px solid #d7e1ea;padding-top:14px}
+#entryEdit.unified-waybill-card .edit-actions button{font-size:16px;min-height:42px;padding:8px 14px}
+#entryEdit.unified-waybill-card #editCalc{font-size:13px!important;line-height:1.4}
+@media(max-width:700px){#entryEdit.unified-waybill-card{padding:12px!important;margin:0 auto}#entryEdit .unified-card-columns{grid-template-columns:1fr;gap:5px}#entryEdit .unified-card-side .unified-card-heading{margin-top:10px}#entryEdit.unified-waybill-card .sheet-row{grid-template-columns:minmax(0,53%) minmax(0,47%);gap:7px}#entryEdit.unified-waybill-card .sheet-row label{font-size:15px!important}#entryEdit.unified-waybill-card .edit-actions button{flex:1 1 auto}}
+</style><style id="unified-waybill-reference-20261104">
+#entryEdit.unified-waybill-card{position:fixed!important;top:2.5vh;right:auto;bottom:auto;left:50%;inset:2.5vh auto auto 50%;transform:translateX(-50%);z-index:4000;display:block;overflow:auto;max-height:95vh;box-sizing:border-box;width:96vw;max-width:680px;width:min(96vw,680px);max-width:680px!important;margin:0!important;padding:24px 30px!important;background:#edf2f9!important;border-radius:23px!important;box-shadow:0 15px 80px #091a2e66;color:#1b2b40}
+#entryEdit.unified-waybill-card.hidden{display:none!important}
+#entryEdit .uw-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 20px}
+#entryEdit .uw-header h2{font-size:23px!important;font-size:clamp(23px,3vw,33px)!important;font-weight:750;line-height:1.15;margin:0;color:#18283c}
+#entryEdit .uw-dismiss{border:0;background:transparent;color:#425a72;font-size:40px;line-height:1;min-width:45px;min-height:45px;padding:0;cursor:pointer}
+#entryEdit .uw-fields{display:flex;flex-direction:column}
+#entryEdit .uw-row{display:grid;grid-template-columns:minmax(0,60%) minmax(0,40%);grid-gap:0;gap:0;min-height:56px;align-items:stretch}
+#entryEdit .uw-label,#entryEdit .uw-value{padding:12px 7px 11px 0;border-bottom:1px solid #cad6e4;min-width:0;overflow-wrap:break-word;overflow-wrap:anywhere;display:flex;align-items:center}
+#entryEdit .uw-label{font-size:17px!important;font-size:clamp(17px,2.25vw,22px)!important;font-weight:650;color:#52657a;line-height:1.28}
+#entryEdit .uw-value{font-size:18px!important;font-size:clamp(18px,2.3vw,23px)!important;color:#17263a;font-weight:450}
+#entryEdit .uw-value output{font-size:inherit!important;color:inherit;font-weight:inherit}
+#entryEdit .uw-edit{width:100%;min-height:39px;font-size:17px!important;font-size:clamp(17px,2vw,22px)!important;box-sizing:border-box;padding:5px 8px;background:white;border:1px solid #b9c8d8;border-radius:7px}
+#entryEdit .uw-value .hidden{display:none!important}
+#entryEdit .uw-note{font-size:12px!important;line-height:1.3;margin:8px 0 0;color:#63758a}
+#entryEdit .uw-toolbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-gap:10px;gap:10px;margin-top:25px}
+#entryEdit .uw-toolbar button{height:64px;min-width:0;width:100%;padding:0;background:#206da8;border-radius:16px;color:#fff;font-size:34px;border:0;line-height:1;cursor:pointer}
+#entryEdit .uw-toolbar button.uw-danger{background:#9c3841}
+#entryEdit .uw-toolbar button:disabled{background:#9fc0d9;opacity:.78;cursor:default}
+#entryEdit .uw-save-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+#entryEdit .uw-save-actions.hidden{display:none!important}
+#entryEdit .uw-save-actions button{font-size:16px;min-height:44px}
+@media(max-width:520px){#entryEdit.unified-waybill-card{width:calc(100vw - 16px);padding:17px 16px!important;max-height:96vh;top:2vh;border-radius:18px!important}#entryEdit .uw-row{min-height:49px}#entryEdit .uw-label{font-size:20px!important;font-size:clamp(15px,4.2vw,20px)!important}#entryEdit .uw-value{font-size:21px!important;font-size:clamp(16px,4.4vw,21px)!important}#entryEdit .uw-header{margin-bottom:12px}#entryEdit .uw-toolbar{gap:6px;margin-top:16px}#entryEdit .uw-toolbar button{height:54px;font-size:28px;border-radius:12px}}
+</style><style id="uw-iphone-keyboard-fix">
+/* iOS: allow the fixed waybill to scroll above the software keyboard. */
+@media (max-width:700px){
+ #entryEdit.unified-waybill-card{
+  top:0!important;bottom:0!important;top:0!important;right:auto!important;bottom:0!important;left:50%!important;inset:0 auto 0 50%!important;
+  max-height:none!important;height:calc(var(--legacy-vh, 1vh) * 100)!important;
+  overflow-y:auto!important;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;scroll-padding-top:20px;
+  padding-top:18px!important;
+  padding-top:max(18px,env(safe-area-inset-top))!important;
+  padding-bottom:32px!important;
+  padding-bottom:max(32px,env(safe-area-inset-bottom))!important;
+  border-radius:0!important;
+ }
+ #entryEdit.unified-waybill-card .uw-header{position:relative;z-index:1}
+ #entryEdit.unified-waybill-card #uwNumberInput{scroll-margin-top:26px}
+}
+</style><style id="uw-number-edit-style">#entryEdit .uw-heading{min-width:0;display:flex;align-items:center;gap:9px;flex-wrap:wrap}#entryEdit .uw-heading .hidden{display:none!important}#entryEdit .uw-number-edit{font-size:22px;max-width:135px;min-height:43px;border-radius:8px;border:1px solid #becddd;background:#fff;padding:4px 8px}#entryEdit .uw-toolbar button svg{vertical-align:middle}#entryEdit .uw-toolbar.hidden{display:none!important}#entryEdit .uw-value .uw-read.hidden{display:none!important}</style><style id="uw-header-number-alignment">
+#entryEdit.unified-waybill-card .uw-header{display:grid!important;grid-template-columns:minmax(0,60%) minmax(0,40%);align-items:center;grid-gap:0!important;gap:0!important}
+#entryEdit.unified-waybill-card .uw-header-value{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#entryEdit.unified-waybill-card .uw-header-value #uwViewNumber{font-size:21px;font-size:clamp(21px,2.6vw,29px);font-weight:600;color:#18283c;min-width:0}
+#entryEdit.unified-waybill-card .uw-header-value #uwNumberInput{width:100%;max-width:150px;width:min(100%,150px);min-width:0;font-size:18px!important;font-size:clamp(18px,2.4vw,25px)!important}
+#entryEdit.unified-waybill-card .uw-header .uw-dismiss{flex:0 0 44px;margin-left:auto}
+#entryEdit.unified-waybill-card .uw-header-value .hidden{display:none!important}
+@media(max-width:520px){#entryEdit.unified-waybill-card .uw-header .uw-dismiss{flex-basis:34px;min-width:34px;min-height:40px;font-size:35px}#entryEdit.unified-waybill-card .uw-header h2{font-size:25px!important;font-size:clamp(19px,5vw,25px)!important}}
+</style><style id="uw-compact-column-alignment">
+/* Align values directly after the longest labels; don't stretch editable fields. */
+#entryEdit.unified-waybill-card .uw-row{grid-template-columns:minmax(0,42%) minmax(0,58%)!important}
+#entryEdit.unified-waybill-card .uw-header{grid-template-columns:minmax(0,42%) minmax(0,58%)!important}
+#entryEdit.unified-waybill-card .uw-value{padding-left:6px!important}
+#entryEdit.unified-waybill-card .uw-value .uw-edit{width:100%!important;max-width:235px!important;flex:0 1 235px}
+#entryEdit.unified-waybill-card .uw-header-value #uwNumberInput{max-width:160px!important;width:100%!important}
+@media(max-width:520px){
+ #entryEdit.unified-waybill-card .uw-row{grid-template-columns:minmax(0,48%) minmax(0,52%)!important}
+ #entryEdit.unified-waybill-card .uw-header{grid-template-columns:minmax(0,48%) minmax(0,52%)!important}
+ #entryEdit.unified-waybill-card .uw-value .uw-edit{max-width:100%!important}
+}
+</style><style id="uw-compact-toolbar-20261104">
+#entryEdit.unified-waybill-card .uw-toolbar{max-width:480px!important;width:100%!important;margin:18px auto 0!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}
+#entryEdit.unified-waybill-card .uw-toolbar button{height:48px!important;min-height:48px!important;border-radius:11px!important;font-size:27px!important}
+#entryEdit.unified-waybill-card .uw-toolbar button svg{width:24px!important;height:24px!important}
+@media(max-width:520px){#entryEdit.unified-waybill-card .uw-toolbar{gap:6px!important}#entryEdit.unified-waybill-card .uw-toolbar button{height:46px!important;min-height:46px!important;font-size:25px!important}}
+</style><style id="uw-narrow-card-20261104">
+@media(min-width:521px){
+ #entryEdit.unified-waybill-card{width:94vw!important;max-width:550px!important;width:min(94vw,550px)!important;max-width:550px!important;padding:22px 24px!important}
+ #entryEdit.unified-waybill-card .uw-row{grid-template-columns:minmax(0,53%) minmax(0,47%)!important}
+ #entryEdit.unified-waybill-card .uw-header{grid-template-columns:minmax(0,53%) minmax(0,47%)!important}
+ #entryEdit.unified-waybill-card .uw-toolbar{max-width:100%!important}
+ #entryEdit.unified-waybill-card .uw-row .uw-label{font-size:16px!important;font-size:clamp(16px,1.75vw,19px)!important}
+ #entryEdit.unified-waybill-card .uw-row .uw-value{font-size:17px!important;font-size:clamp(17px,1.9vw,20px)!important}
+}
+</style><style id="garage-calendar-directory-style">
+.calendar-directory-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.calendar-directory-controls select{width:115px}.calendar-directory-controls button{min-height:40px}
+.garage-calendar-months{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));grid-gap:14px;gap:14px;margin:18px 0}
+.garage-calendar-month{border:1px solid #d2dfeb;background:#fff;border-radius:10px;padding:10px}
+.garage-calendar-month strong{display:block;margin-bottom:9px}
+.garage-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-gap:2px;gap:2px;font-size:11px;text-align:center}
+.garage-calendar-grid>span{padding:5px 0;min-width:0;border-radius:4px}
+.garage-calendar-day.off{background:#e3e8ee;color:#a3433d;font-weight:700}
+.garage-calendar-day.holiday{background:#f3dade;color:#9c2d43;font-weight:700}
+</style><style id="uw-iphone-top-fields-v0727">
+@media(max-width:700px){
+ #entryEdit.unified-waybill-card{
+  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;inset:0!important;top:0!important;left:0!important;right:0!important;bottom:0!important;
+  transform:none!important;margin:0!important;width:100vw!important;max-width:100vw!important;
+  height:calc(var(--legacy-vh, 1vh) * 100)!important;max-height:calc(var(--legacy-vh, 1vh) * 100)!important;z-index:99999!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  padding:calc(env(safe-area-inset-top, 0px) + 12px) 16px calc(env(safe-area-inset-bottom, 0px) + 28px)!important;
+  box-sizing:border-box!important;border-radius:0!important;
+  scroll-padding-top:95px!important;
+ }
+ #entryEdit.unified-waybill-card .uw-header{
+  position:-webkit-sticky!important;
+  position:sticky!important;top:0!important;z-index:10!important;
+  background:#edf2f9!important;padding:8px 0 12px!important;margin:0 0 8px!important;
+ }
+ #entryEdit.unified-waybill-card #editDateDisplay,
+ #entryEdit.unified-waybill-card #uwNumberInput{scroll-margin-top:100px!important}
+}
+</style>
+<style id="uw-iphone-visible-number-v027">
+@media(max-width:700px){
+ #entryEdit.unified-waybill-card{
+  position:fixed!important;
+  top:calc(env(safe-area-inset-top,0px) + 12px)!important;
+  right:4vw!important;
+  bottom:auto!important;
+  left:4vw!important;
+  inset:calc(env(safe-area-inset-top,0px) + 12px) 4vw auto 4vw!important;
+  top:calc(env(safe-area-inset-top,0px) + 12px)!important;
+  left:4vw!important;right:4vw!important;bottom:auto!important;
+  transform:none!important;
+  width:92vw!important;max-width:92vw!important;
+  height:auto!important;max-height:calc(calc(var(--legacy-vh, 1vh) * 100) - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;
+  overflow-y:auto!important;overscroll-behavior:contain;
+  padding:16px 17px 20px!important;
+  margin:0!important;border-radius:22px!important;
+  z-index:4000!important;scroll-padding-top:75px!important;
+ }
+ #entryEdit.unified-waybill-card .uw-header{position:-webkit-sticky!important;position:sticky!important;top:-16px!important;z-index:5!important;background:#edf2f9!important;padding:7px 0!important}
+ #entryEdit.unified-waybill-card .uw-row{min-height:42px!important}
+ #entryEdit.unified-waybill-card .uw-row input,#entryEdit.unified-waybill-card .uw-row select{min-height:36px!important;height:36px!important;padding:3px 7px!important}
+ #entryEdit.unified-waybill-card #uwNumberInput{min-width:0!important;max-width:100%!important}
+ #entryEdit.unified-waybill-card .uw-save-actions{display:flex!important;gap:6px!important;flex-wrap:wrap!important;padding-bottom:6px!important}
+ #entryEdit.unified-waybill-card .uw-save-actions.hidden{display:none!important}
+ #entryEdit.unified-waybill-card .uw-save-actions button{flex:1 1 auto!important;font-size:14px!important;min-height:40px!important;padding:7px 8px!important}
+}
+</style>
+<style id="uw-unified-mode-layout-v029">
+@media(max-width:700px){
+ #entryEdit.unified-waybill-card{
+  top:2vh!important;
+  right:4vw!important;
+  bottom:auto!important;
+  left:4vw!important;
+  inset:2vh 4vw auto 4vw!important;top:2vh!important;left:4vw!important;right:4vw!important;bottom:auto!important;
+  width:92vw!important;max-width:92vw!important;height:auto!important;max-height:calc(var(--legacy-vh, 1vh) * 94)!important;
+  transform:none!important;overflow-y:auto!important;padding:14px 16px 18px!important;
+  border-radius:19px!important;box-sizing:border-box!important;
+ }
+ #entryEdit.unified-waybill-card .uw-header{position:relative!important;top:auto!important;padding:0!important;margin:0 0 8px!important;background:transparent!important}
+ #entryEdit.unified-waybill-card .uw-header h2{font-size:25px!important;font-size:clamp(18px,4.6vw,25px)!important;white-space:nowrap!important}
+ #entryEdit.unified-waybill-card .uw-header{grid-template-columns:minmax(0,53%) minmax(0,47%)!important}
+ #entryEdit.unified-waybill-card .uw-row{min-height:42px!important}
+ #entryEdit.unified-waybill-card .uw-label,#entryEdit.unified-waybill-card .uw-value{padding:6px 4px 6px 0!important;line-height:1.15!important}
+ #entryEdit.unified-waybill-card .uw-label{font-size:18px!important;font-size:clamp(14px,3.6vw,18px)!important}
+ #entryEdit.unified-waybill-card .uw-value{font-size:19px!important;font-size:clamp(15px,3.8vw,19px)!important}
+ #entryEdit.unified-waybill-card .uw-edit{min-height:34px!important;height:34px!important;padding:3px 6px!important;font-size:16px!important}
+ #entryEdit.unified-waybill-card .uw-note{font-size:11px!important;margin:5px 0!important}
+ #entryEdit.unified-waybill-card .uw-save-actions{margin-top:9px!important;display:grid!important;grid-template-columns:1fr 1fr!important;grid-gap:6px!important;gap:6px!important}
+ #entryEdit.unified-waybill-card .uw-save-actions.hidden{display:none!important}
+ #entryEdit.unified-waybill-card .uw-save-actions button{min-height:39px!important;font-size:13px!important;padding:5px!important}
+ #entryEdit.unified-waybill-card .uw-save-actions button:nth-child(2){grid-column:span 2;grid-row:2}
+ #entryEdit.unified-waybill-card .uw-save-actions button:nth-child(3){grid-column:2;grid-row:1}
+ #entryEdit.unified-waybill-card .uw-toolbar{margin-top:10px!important}
+}
+</style><style id="uw-native-date-overlay-v1">.uw-date-picker-wrap{display:block;position:relative;width:100%}.uw-date-picker-wrap.legacy-date-hidden{display:none}.uw-date-picker-wrap #editDateDisplay{pointer-events:none}.uw-date-picker-wrap #uwNativeDatePicker{font-size:16px;min-height:34px}</style><style>@media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}}.main-nav summary span{margin-left:5px}.app-topline .interface-mode{margin:0 8px}.journal-head > :last-child{margin-left:8px}</style></head><body><div id="updateNotice" class="update-notice hidden" role="status" aria-live="polite" onclick="this.classList.add('hidden')" title="Нажмите, чтобы закрыть"></div><div id="offlineFlag" class="offline-flag hidden" role="status">Нет интернета. Журнал сохраняется на этом телефоне; при первой возможности сделайте резервную копию.</div><header><div class="app-topline"><h1>АЛЛО ГАРАЖ</h1><span id="interfaceMode" class="interface-mode" aria-label="Режим интерфейса">Телефон</span><span class="app-exit-button test-environment-label" aria-label="Версия Safari 12">Safari 12</span></div><nav class="main-nav" aria-label="Главное меню">
+ <details class="nav-dropdown"><summary aria-label="Документы">Док-ты <span aria-hidden="true">▾</span></summary><div class="nav-dropdown-list">
+  <button type="button" onclick="chooseMainMenu('driver')">Журнал водителя</button>
+  <button type="button" onclick="chooseMainMenu('manager')">Журнал зав. гаражом</button>
+  <button type="button" onclick="chooseMainMenu('vacations')">График отпусков</button><button type="button" onclick="chooseMainMenu('obd')">Диагностика OBD2</button>
+ </div></details>
+ <details class="nav-dropdown"><summary aria-label="Справочники">Справ. <span aria-hidden="true">▾</span></summary><div class="nav-dropdown-list">
+  <button type="button" onclick="chooseMainMenu('cars')">Автомобили</button>
+  <button type="button" onclick="chooseMainMenu('makes')">Производители</button>
+  <button type="button" onclick="chooseMainMenu('models')">Модели автомобилей</button><button type="button" onclick="chooseMainMenu('variants')">Модификации</button>
+  <button type="button" onclick="chooseMainMenu('engines')">Двигатели</button>
+  <button type="button" onclick="chooseMainMenu('drivers')">Водители</button>
+  <button type="button" onclick="chooseMainMenu('departments')">Подразделения</button>
+  <button type="button" onclick="chooseMainMenu('assignments')">Закрепления</button>
+  <button type="button" onclick="chooseMainMenu('norms')">Нормы ГСМ</button>
+  <button type="button" onclick="chooseMainMenu('calendar')">Производственный календарь</button>
+ </div></details>
+ <details class="nav-dropdown"><summary aria-label="Настройки">Setup <span aria-hidden="true">▾</span></summary><div class="nav-dropdown-list">
+  <button type="button" onclick="chooseMainMenu('setup')">Настройки</button>
+  <button type="button" disabled aria-disabled="true" title="В разработке">OCR документов · в разработке</button>
+  <button type="button" onclick="chooseMainMenu('update')">Обновить</button>
+  <button type="button" onclick="chooseMainMenu('backup')">Сохранить копию</button>
+  <button type="button" onclick="chooseMainMenu('restore')">Восстановить</button>
+ </div></details>
+ </nav></header><main>
+<section class="panel hidden" id="vacations">
+ <div class="journal-head"><h2>График отпусков</h2><button class="secondary" type="button" onclick="tab('driver')">✕</button></div>
+ <p class="muted">Тестовый локальный журнал. Заявки сохраняются только в данном браузере; синхронизация между устройствами и проверка прав доступа ещё не подключены.</p>
+ <div class="grid" style="margin-bottom:14px">
+  <div><label for="vacationYear">Год</label><input id="vacationYear" type="number" min="2020" max="2100" onchange="renderVacations()"></div>
+  <div><label for="vacationDriverFilter">Водитель</label><select id="vacationDriverFilter" onchange="renderVacations()"><option value="">Все водители</option></select></div>
+ </div>
+ <details id="vacationRequestForm" class="directory-edit" open>
+  <summary>Новая заявка на отпуск</summary>
+  <div class="directory-edit-content">
+   <div class="grid">
+    <div><label for="vacationApplicant">Водитель</label><select id="vacationApplicant" onchange="updateVacationPreview()"></select></div>
+    <div><label for="vacationSource">Кто вносит заявку</label><select id="vacationSource"><option value="driver">Водитель</option><option value="manager">Заведующий гаражом</option></select></div>
+    <div><label for="vacationFrom">Желаемое начало</label><input id="vacationFrom" type="date" onchange="updateVacationPreview()"></div>
+    <div><label for="vacationDays">Календарных дней</label><input id="vacationDays" type="number" min="1" max="366" value="14" oninput="updateVacationPreview()"></div>
+    <div style="grid-column:1/-1"><label for="vacationNote">Примечание</label><input id="vacationNote" placeholder="При необходимости"></div>
+   </div>
+   <p id="vacationPreview" class="muted"></p>
+   <button type="button" onclick="saveVacationRequest('submitted')">Подать заявку</button>
+   <button type="button" class="secondary" onclick="saveVacationRequest('draft')">Сохранить черновик</button>
+  </div>
+ </details>
+ <div style="margin:12px 0"><button type="button" class="secondary" onclick="importVacation2026Plan()">Загрузить график 2026 из Excel</button><p class="muted">25 периодов и 13 водителей из проверенного файла «Отпуск 2026.xlsx». Повторный импорт не создаёт дубликатов. Перед загрузкой показывается подтверждение.</p></div><h3 style="margin:18px 0 7px">Таблица отпусков по месяцам</h3><p class="muted">В каждой ячейке — дни месяца, приходящиеся на отпуск. ⚠ — пересечение внутри подразделения. Нажмите на период для просмотра дат.</p><style>
+#vacationCalendar tfoot td{position:-webkit-sticky;position:sticky;bottom:0;z-index:6;background:#dceaf4}\n.vacation-calendar-scroll{max-height:480px;overflow:auto;position:relative;overscroll-behavior:contain}
+#vacationCalendar{width:-webkit-max-content;width:max-content;min-width:100%;border-spacing:0}
+#vacationCalendar thead th{position:-webkit-sticky;position:sticky;top:0;z-index:5;background:#e9eff5;white-space:nowrap;border:1px solid #d7dfe7}
+#vacationCalendar thead tr:nth-child(2) th{top:36px;z-index:5}
+#vacationCalendar thead tr:first-child th{height:36px;box-sizing:border-box}
+#vacationCalendar thead th:first-child{left:0;z-index:8}
+#vacationCalendar tbody tr td:first-child:not([colspan]){position:-webkit-sticky;position:sticky;left:0;z-index:3;background:#fff}
+#vacationCalendar thead tr:first-child th:first-child{z-index:9}
+</style><div class="scroll vacation-calendar-scroll"><table id="vacationCalendar" style="min-width:1050px;border-collapse:separate;border-spacing:0"></table></div><p id="vacationCalendarTotals" class="muted"></p><h3 style="margin:18px 0 7px">Заявки водителей</h3>
+ <div class="scroll"><table><thead><tr><th>Водитель</th><th>Период</th><th>Дней</th><th>Статус</th><th>Действия</th></tr></thead><tbody id="vacationRows"></tbody></table></div>
+ <p id="vacationTotals" class="muted"></p>
+</section><section class="panel hidden" id="documents"><h2>Документы</h2><div class="documents-actions"><button type="button" onclick="showDriverJournal()">Журнал водителя</button><button type="button" onclick="tab('manager')">Журнал заведующего гаражом</button></div></section><style>
+#obdPanel{min-width:0;overflow:hidden}
+#obdPanel .journal-window-title{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+#obdPanel .journal-window-title h2{font-size:19px;font-size:clamp(19px,2.3vw,27px);line-height:1.2;margin:0;overflow-wrap:break-word;overflow-wrap:anywhere}
+#obdPanel .obd-car-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+#obdPanel .obd-car-row label{font-weight:600;flex:0 0 auto}
+#obdPanel .obd-car-row select{flex:1 1 280px;min-width:0}
+#obdPanel>label{display:block;margin:12px 0;min-width:0}
+#obdPanel>label>input,#obdPanel>label>textarea{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin-top:5px}
+#obdPanel textarea{width:100%;min-height:100px;resize:vertical}
+#obdPanel #obdRaw{min-height:180px}
+#obdPanel #obdErrorJournal{max-width:100%;overflow-x:auto}
+#obdPanel .obd-add-actions{margin:12px 0 20px}
+#obdPanel #obdAddForm{padding:16px;border:1px solid #c5d4df;border-radius:10px;margin:12px 0 20px}
+#obdPanel #obdAddForm.hidden{display:none!important}
+</style><section class="panel hidden" id="obdPanel">
+<div class="journal-window-title"><h2>Журнал диагностики автомобилей</h2><button type="button" class="journal-window-close" aria-label="Закрыть журнал" title="Закрыть журнал" onclick="tab('documents')">×</button></div>
+<div class="obd-car-row"><label for="obdCar">Автомобиль</label><select id="obdCar" onchange="renderObdReports()"></select></div>
+<h3>Журнал ошибок</h3><div id="obdErrorJournal"></div><div id="obdCasePanel" class="hidden" style="border:1px solid #c5d4df;border-radius:10px;padding:14px;margin:14px 0"></div>
+<div id="obdAddForm" class="hidden"><label>Дата диагностики (из отчёта) <input id="obdDate" type="datetime-local" step="1"></label><div id="obdDateHint" style="font-size:12px;color:#526579">Вставьте отчёт — дата и время определятся автоматически. При необходимости их можно изменить вручную.</div>
+<label>Профиль / ЭБУ <input id="obdTitle" placeholder="Car Scanner · Bosch ME17.9.7"></label>
+<label>Загрузить отчёт (.txt) <input id="obdFile" type="file" accept=".txt,text/plain" onchange="importObdFile(this)"></label><label>Отчёт Car Scanner <textarea id="obdRaw" rows="9" placeholder="Вставьте полный текст отчёта" oninput="detectObdReportDate()"></textarea></label>
+<label>Примечание / ремонт <textarea id="obdNote" rows="3"></textarea></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onclick="saveObdReport()">Сохранить отчёт</button><button type="button" class="secondary" onclick="clearObdForm()">Очистить</button><button type="button" class="secondary" onclick="toggleObdForm(false)">Отмена</button></div>
+<p id="obdSaveNotice" role="status" style="color:#17633b"></p></div><div class="obd-add-actions"><button type="button" onclick="toggleObdForm()">+ Добавить отчёт</button></div>
+</section><section class="panel" id="driverJournal">
+  <div class="journal-window-title"><h2>Журнал: Путевые листы водителя</h2><button type="button" class="journal-window-close" aria-label="Закрыть журнал" title="Закрыть журнал" onclick="tab('documents')">×</button></div>
+  <div class="driver-actions" role="toolbar" aria-label="Действия журнала">
+
+   <button type="button" title="Создать путевой лист" aria-label="Создать путевой лист" onclick="openNewSheet()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+   <button type="button" title="Открыть выбранный путевой лист" aria-label="Просмотреть запись" onclick="driverJournalAction('view')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8z"/></svg></button>
+   <button type="button" title="Редактировать выбранный путевой лист" aria-label="Редактировать запись" onclick="driverJournalAction('edit')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16 4l4 4L9 19l-5 1 1-5L16 4z"/></svg></button>
+   <button type="button" title="Удалить выбранный путевой лист" aria-label="Удалить запись" onclick="driverJournalAction('delete')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9L2 12l7-8z"/><path d="m12 9 5 6m0-6-5 6"/></svg></button>
+   <button type="button" title="Печать журнала за выбранный месяц" aria-label="Печать журнала" onclick="printDriverJournalMonth()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6zM18 12h.01"/></svg></button>
+   <button type="button" title="Поделиться выбранным путевым листом" aria-label="Поделиться" onclick="shareDriverJournalEntry()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m0 0 5 5m-5-5L7 8"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></button>
+   <button type="button" class="driver-search-icon" title="Поиск по журналу" aria-expanded="false" aria-controls="driverJournalSearch" aria-label="Поиск по журналу" onclick="focusDriverJournalSearch()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+   <div class="driver-search-box" hidden>
+    <input type="search" id="driverJournalSearch" aria-label="Поиск по журналу" placeholder="Дата или № листа…" oninput="filterDriverJournalRows()">
+    <button type="button" class="driver-search-clear" title="Закрыть и очистить поиск" aria-label="Закрыть и очистить поиск" onclick="clearDriverJournalSearch()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"></path></svg></button>
+   </div>
+  </div>
+  <div class="driver-journal-filters">
+   <div class="journal-controls"><label for="journalCar">Авто</label><select id="journalCar" aria-label="Государственный номер автомобиля" onchange="changeDriverJournalCar()"></select></div>
+   <div class="journal-controls"><label for="journalMonthSelect">Месяц</label><div class="journal-month"><button type="button" class="secondary" id="journalPrevMonth" onclick="moveJournalMonth(-1)" aria-label="Предыдущий месяц с данными">‹</button><select id="journalMonthSelect" aria-label="Месяц с записями журнала" onchange="changeDriverJournalMonth()"></select><button type="button" class="secondary" id="journalNextMonth" onclick="moveJournalMonth(1)" aria-label="Следующий месяц с данными">›</button></div></div>
+  </div>
+  <div class="scroll"><table class="driver-table"><thead><tr><th>Дата</th><th title="Пробег, км"><span class="journal-header-short">Км</span><span class="journal-header-full">Пробег, км</span></th><th title="Одометр, км"><span class="journal-header-short">Одом.</span><span class="journal-header-full">Одометр, км</span></th><th title="Расход, л"><span class="journal-header-short">Расх.</span><span class="journal-header-full">Расход, л</span></th><th title="Заправлено, л"><span class="journal-header-short">Запр.</span><span class="journal-header-full">Заправлено, л</span></th><th title="Остаток, л"><span class="journal-header-short">Ост.</span><span class="journal-header-full">Остаток, л</span></th></tr></thead><tbody id="driverRows"></tbody><tfoot><tr id="driverJournalTotals" aria-label="Итоги закрытых путёвок"><td></td><td></td><td></td><td></td><td></td><td></td></tr></tfoot></table></div>
+  <div id="driverJournalBottomActions" class="driver-journal-bottom-slot" role="group" aria-label="Место для дополнительных действий журнала"></div>
+  </section>
+<div id="journalOverlay" class="journal-overlay hidden" onclick="if(event.target===this)closeJournalEntry()" aria-hidden="true"><div id="journalDetail" class="detail journal-modal" role="dialog" aria-modal="true" aria-label="Путевой лист"></div></div>
+<section id="driver" class="panel hidden"><div class="journal-head"><h2>Путевой лист</h2><button type="button" class="secondary" onclick="showDriverJournal()">← Журнал</button></div>
+<div class="mode"><button type="button" id="manualBtn" onclick="setEntryMode('manual')">Вручную</button><button type="button" class="secondary" id="photoBtn" onclick="setEntryMode('photo')">По фотографии</button></div>
+<div id="photoPanel" class="hidden" style="border:1px solid #cbd3de;border-radius:12px;padding:14px;margin:12px 0">
+<label>Фотография путевого листа (JPG, PNG, WebP, до 8 МБ)<input id="sheetPhoto" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onchange="showSheetPhoto(event)"></label>
+<img id="photoPreview" alt="Предпросмотр путевого листа" class="hidden" style="max-width:100%;max-height:430px;object-fit:contain;border-radius:8px">
+<p class="muted">В этой версии распознавание текста не подключено. Сверьте фотографию и заполните поля ниже вручную. Фото сохраняется локально на этом устройстве вместе с записью.</p>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="photoChecked" style="width:auto"> Я проверил(а) введённые данные по фотографии</label>
+</div><div class="sheet-form">
+<div class="sheet-row"><label for="sheet">Путевой лист №</label><input id="sheet" inputmode="numeric" placeholder="Номер"></div>
+<div class="sheet-row"><label for="date">Дата</label><input type="date" id="date"></div>
+<div class="sheet-row"><label for="vehicle">Автомобиль</label><div><button type="button" class="secondary" id="vehiclePickButton" onclick="openSheetPicker('vehicle')">Выбрать автомобиль</button><select id="vehicle" onchange="preview()" hidden></select></div></div>
+<div class="sheet-row"><label for="driverId">Водитель</label><div><button type="button" class="secondary" id="driverPickButton" onclick="openSheetPicker('driverId')">Выбрать водителя</button><select id="driverId" onchange="applyDefaultCar()" hidden></select></div></div>
+<input type="hidden" id="year">
+<h3>Пробег</h3><div class="waybill-input-choice"><span>Вводить:</span><button type="button" id="newModeKm" onclick="setWaybillInputMode('km')">Пробег</button><button type="button" id="newModeOdo" onclick="setWaybillInputMode('odo')">Одометр</button></div>
+<div class="sheet-row"><label for="odoStart">Одометр, выезд, км</label><input id="odoStart" readonly placeholder="Из базы"></div>
+<div class="sheet-row"><label for="odoEnd">Одометр, возвр., км</label><input id="odoEnd" type="number" min="0" step="1" inputmode="numeric" oninput="changeOdo()"></div>
+<div class="sheet-row"><label for="km">Пробег, км</label><input id="km" type="number" min="0" step="1" inputmode="numeric" oninput="changeKm()"></div>
+<h3>Топливо, л</h3>
+<div class="sheet-row"><label for="fuelStart">Остаток выезд, л</label><input id="fuelStart" readonly placeholder="Из базы"></div>
+<div class="sheet-row"><label for="fuel">Заправил, л</label><input id="fuel" type="number" min="0" step="0.001" inputmode="decimal" value="0" oninput="preview()"></div>
+<div class="sheet-row"><label for="fuelUsed">Расход по норме, л</label><input id="fuelUsed" readonly></div>
+<div class="sheet-row"><label for="fuelEnd">Остаток расчётный, л</label><input id="fuelEnd" readonly></div>
+</div><p id="preview" class="muted"></p><button type="button" onclick="saveEntry(false)">Сохранить</button> <button type="button" onclick="confirmCloseNewWaybill()">Закрыть</button><p id="entryMessage"></p></section><section id="manager" class="panel hidden"><h2>Журнал заведующего гаражом</h2>
+<details style="margin:12px 0;padding:12px;border:1px solid #cbdbea;border-radius:10px">
+<summary style="cursor:pointer;font-weight:700">Импорт из Excel (.xlsx)</summary>
+<p class="muted">Таблицы вида «Хантер 2026»: дата, пробег, одометр, расход, заправка, остаток. Сначала проверка, затем сохранение. Файл обрабатывается на вашем устройстве.</p>
+<label>Файл Excel<input type="file" id="excelFile" accept=".xlsx,.xls" onchange="readGarageExcel(event)"></label>
+<div class="grid"><div><label>Месяц (лист Excel)</label><select id="excelSheet" onchange="previewGarageExcel()"></select></div><div><label>Автомобиль</label><select id="excelCar" onchange="previewGarageExcel()"></select></div></div>
+<div style="margin:12px 0"><label for="excelDriverAll">Водитель для всех новых записей</label><select id="excelDriverAll" onchange="applyGarageExcelDriverToAll()"><option value="">— Выберите водителя —</option></select><small class="muted">Можно выбрать одного водителя для всех поездок или назначить разных в таблице ниже. Уже сохранённые путёвки не изменятся.</small></div><div id="excelImportMessage" class="muted"></div><div id="excelDriverMessage" class="muted"></div><div class="scroll"><table><thead><tr><th>Дата</th><th>Пробег</th><th>Одометр</th><th>Расход, л</th><th>Заправил, л</th><th>Остаток, л</th><th>Водитель</th><th>Проверка</th></tr></thead><tbody id="excelRows"></tbody></table></div>
+<button id="excelCommit" type="button" onclick="commitGarageExcel()" disabled>Загрузить проверенные строки</button>
+</details><div class="grid"><div><label>Подразделение</label><select id="deptFilter" onchange="render()"></select></div><div><label>Месяц</label><input type="month" id="monthFilter" onchange="render()"></div></div><div class="grid" id="stats"></div><div class="scroll"><table><thead><tr><th>Дата</th><th>Подразделение</th><th>Автомобиль</th><th>Водитель</th><th>Год / № листа</th><th>Пробег, км</th><th>Заправлено, л</th><th>Норма</th><th>Расход, л</th><th>Статус</th><th>Фото</th><th>Действие</th></tr></thead><tbody id="rows"></tbody></table></div><button onclick="exportCsv()">Экспорт CSV для Excel</button><button class="secondary" onclick="exportJson()">Резервная копия JSON (без фотографий)</button><label>Восстановить резервную копию JSON <input type="file" accept="application/json,.json" onchange="importJson(event)"></label></section><section id="managerDetail" class="panel hidden"><div class="journal-head"><h2>Путевой лист</h2><button type="button" class="secondary" onclick="tab('manager')">← Журнал</button></div><div id="managerSheetDetails"></div></section><section id="entryEdit" class="panel hidden compact-waybill-edit unified-waybill-card" aria-label="Путевой лист">
+<div class="uw-header"><h2 id="unifiedWaybillTitle">Путевой лист №</h2><div class="uw-header-value"><span class="uw-read" id="uwViewNumber">—</span><input class="uw-edit hidden" type="number" id="uwNumberInput" min="1" inputmode="numeric" placeholder="Номер" oninput="updateUnifiedSheetNumber(this.value)" aria-label="Номер путевого листа"><button type="button" class="uw-dismiss" onclick="cancelEntryEdit()" aria-label="Закрыть карточку">×</button></div></div>
+<div class="uw-fields">
+<div class="uw-row"><div class="uw-label">Дата</div><div class="uw-value"><span class="uw-read" id="uwViewDate">—</span><span class="uw-date-picker-wrap"><input class="uw-edit hidden" id="editDateDisplay" type="text" inputmode="none" readonly tabindex="-1" placeholder="дд.мм.гг" aria-hidden="true"><input id="uwNativeDatePicker" type="date" aria-label="Выбрать дату путевого листа" onchange="applyWaybillDatePicker(this.value)" onpointerdown="this.value=document.getElementById('editDate').value||this.value" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.015;z-index:2;cursor:pointer"></span><input id="editDate" type="hidden"></div></div>
+<div class="uw-row"><div class="uw-label">Автомобиль</div><div class="uw-value"><span class="uw-read" id="uwViewCar">—</span><select class="uw-edit hidden" id="unifiedCar" onchange="refreshUnifiedNew()"></select></div></div>
+<div class="uw-row"><div class="uw-label">Водитель</div><div class="uw-value"><span class="uw-read" id="uwViewDriver">—</span><select class="uw-edit hidden" id="unifiedDriver"></select></div></div>
+<div class="uw-row"><div class="uw-label">Одометр, выезд, км</div><div class="uw-value"><span class="uw-read" id="uwViewOdoStart">—</span></div></div>
+<div class="uw-row"><div class="uw-label">Заправил, л</div><div class="uw-value"><span class="uw-read" id="uwViewRefuel">—</span><input class="uw-edit hidden" id="editRefuel" type="number" inputmode="decimal" min="0" step="0.001" oninput="previewEntryEdit()"></div></div>
+<div class="uw-row"><div class="uw-label">Остаток выезд, л</div><div class="uw-value"><span class="uw-read" id="uwViewFuelStart">—</span></div></div>
+<div class="uw-row"><div class="uw-label">Остаток возврат, л</div><div class="uw-value"><output id="editEndSummary">—</output></div></div>
+<div class="uw-row"><div class="uw-label">Расход по норме, л</div><div class="uw-value"><output id="editUsedSummary">—</output></div></div>
+<div class="uw-row"><div class="uw-label">Одометр, возвр., км</div><div class="uw-value"><span class="uw-read" id="uwViewOdoEnd">—</span><input class="uw-edit hidden" id="editOdometer" type="number" inputmode="numeric" min="0" step="1" oninput="editOdoChanged()"></div></div>
+<div class="uw-row"><div class="uw-label">Пробег, км</div><div class="uw-value"><span class="uw-read" id="uwViewKm">—</span><input class="uw-edit hidden" id="editKm" type="number" inputmode="numeric" min="0" step="1" oninput="editKmChanged()"></div></div>
+</div>
+<input id="editSheetNumber" type="hidden" inputmode="numeric"><input id="editCar" type="hidden"><input id="editDriver" type="hidden"><input id="editOdoStart" type="hidden"><input id="editFuelStart" type="hidden"><input id="editFuelUsed" type="hidden"><input id="editFuelEnd" type="hidden">
+<output id="editCarSummary" class="hidden"></output><output id="editDriverSummary" class="hidden"></output><output id="editOdoSummary" class="hidden"></output><output id="editFuelSummary" class="hidden"></output>
+<p id="editCalc" class="muted uw-note"></p>
+<div class="uw-toolbar" id="uwToolbar">
+<button type="button" id="uwPrevious" onclick="navigateUnifiedWaybill(-1)" title="Предыдущая путёвка" aria-label="Предыдущая путёвка">‹</button>
+<button type="button" id="uwClose" onclick="closeUnifiedCurrent()" title="Закрыть путевой лист" aria-label="Закрыть путевой лист">✓</button>
+<button type="button" id="unifiedEditButton" onclick="enableUnifiedEdit()" title="Изменить путевой лист" aria-label="Изменить путевой лист">✎</button>
+<button type="button" id="uwDelete" onclick="deleteUnifiedCurrent()" class="uw-danger" title="Удалить путевой лист" aria-label="Удалить путевой лист"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 10v7M14 10v7"/></svg></button>
+<button type="button" id="uwNext" onclick="navigateUnifiedWaybill(1)" title="Следующая путёвка" aria-label="Следующая путёвка">›</button>
+</div>
+<div class="uw-save-actions hidden" id="uwSaveActions"><button type="button" onclick="saveUnifiedWaybill(false)" id="unifiedSaveButton">Сохранить</button><button type="button" onclick="saveUnifiedWaybill(true)" id="editCloseWaybill">Сохранить и закрыть путёвку</button><button type="button" class="secondary" onclick="cancelEntryEdit()">Отмена</button></div>
+</section><section id="settings" class="panel hidden"><p id="directoryMessage" class="good" role="status"></p><div id="directoryMenu" class="directory-menu"><button onclick="openDirectory('cars')">🚙 Автомобили</button><button onclick="openDirectory('makes')">🏭 Производители</button><button onclick="openDirectory('models')">🚗 Модели автомобилей</button><button onclick="openDirectory('variants')">🚘 Модификации</button><button onclick="openDirectory('engines')">⚙ Двигатели</button><button onclick="openDirectory('drivers')">👤 Водители</button><button onclick="openDirectory('departments')">🏢 Подразделения</button><button onclick="openDirectory('assignments')">🔗 Закрепление водителей</button><button onclick="openDirectory('norms')">⛽ Нормы ГСМ</button><button onclick="openDirectory('calendar')">▦ Производственный календарь</button></div><div id="dir-departments" class="directory-screen"><div class="directory-table-head"><h3>Подразделения</h3><span id="directoryTotal-departments" class="muted"></span></div><div class="scroll"><table class="directory-data"><thead id="directoryHead-departments"></thead><tbody id="directoryRows-departments"></tbody></table></div><details class="directory-edit" id="carsJournalEditor"><summary>Новый автомобиль</summary><div class="directory-edit-content"><h3>Подразделения</h3><div class="grid"><div><label>Подразделение</label><input id="newDept" placeholder="Название"></div><div><label>&nbsp;</label><button onclick="addDept()">Добавить подразделение</button></div></div></div></details></div><div id="dir-drivers" class="directory-screen"><div class="directory-table-head"><h3>Водители</h3><span id="directoryTotal-drivers" class="muted"></span></div>
+<div id="driverCard" class="hidden" style="border:1px solid #bccfe0;border-radius:10px;padding:12px;margin:12px 0;background:#f8fbfe">
+<div style="display:flex;align-items:center;justify-content:space-between"><h3 id="driverCardTitle">Карточка водителя</h3><button type="button" class="secondary" onclick="closeDriverCard()">✕</button></div>
+<div class="grid">
+<div><label>Фамилия</label><input id="driverCardSurname" autocomplete="family-name"></div>
+<div><label>Имя</label><input id="driverCardFirstName" autocomplete="given-name"></div>
+<div><label>Отчество</label><input id="driverCardPatronymic"></div>
+<div><label>Родился</label><input id="driverCardBirthday" type="date"></div>
+<div><label>Телефон</label><input id="driverCardPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (999) 999-99-99"></div>
+<div style="grid-column:1/-1"><label>Домашний адрес</label><input id="driverCardHomeAddress" autocomplete="street-address" placeholder="Город, улица, дом, квартира"></div>
+<div><label>Подразделение</label><select id="driverCardDept"></select></div>
+<div><label>Отпуск, календарных дней</label><input id="driverCardVacationDays" type="number" min="0" max="366" step="1"></div>
+<div><label>Статус</label><select id="driverCardStatus"><option value="active">Работает</option><option value="dismissed">Уволен</option></select></div>
+</div><div><label>Основной автомобиль</label><select id="driverCardDefaultCar"></select></div>
+<details id="driverCardDocuments" style="margin:14px 0;border:1px solid #cbd9e7;border-radius:10px;padding:12px">
+<summary style="font-weight:700;cursor:pointer">Документы водителя</summary>
+<p class="muted" style="margin:10px 0">Внимание: реквизиты сохраняются локально в браузере без шифрования и попадут в резервную копию. Не используйте реальные номера до настройки защищённого хранения.</p>
+<h4 style="margin:14px 0 8px">Водительское удостоверение</h4>
+<div class="grid">
+<div><label>Серия и номер</label><input id="driverLicenseNumber" autocomplete="off" inputmode="numeric" placeholder="00 00 000000"></div>
+<div><label>Дата выдачи</label><input id="driverLicenseIssued" type="date"></div>
+<div><label>Действительно до</label><input id="driverLicenseExpires" type="date"></div>
+<div><label>Категории</label><input id="driverLicenseCategories" autocomplete="off" placeholder="B, C"></div>
+</div>
+<h4 style="margin:14px 0 8px">СНИЛС</h4>
+<div class="grid"><div><label>Номер СНИЛС</label><input id="driverSnils" autocomplete="off" inputmode="numeric" placeholder="000-000-000 00"></div></div>
+</details>
+<div style="display:flex;gap:10px;margin-top:14px"><button type="button" onclick="saveDriverCard()">Сохранить</button><button type="button" class="secondary" onclick="closeDriverCard()">Закрыть</button></div>
+</div><div class="scroll"><table class="directory-data"><thead id="directoryHead-drivers"></thead><tbody id="directoryRows-drivers"></tbody></table></div><details class="directory-edit"><summary>Добавить / изменить</summary><div class="directory-edit-content"><h3>Водители</h3><div class="grid"><div><label>ФИО водителя</label><input id="newDriver" placeholder="Фамилия И.О."></div><div><label>Отпуск, календарных дней</label><input type="number" id="newDriverVacationDays" min="0" max="366" step="1" value="36"></div><div><label>&nbsp;</label><button onclick="addDriver()">Добавить водителя</button></div></div><button type="button" class="secondary" onclick="importVacation2026Drivers()">Добавить водителей из графика отпусков 2026</button><p class="muted">Из файла «Отпуск 2026.xlsx». Уже имеющиеся фамилии будут пропущены.</p></div></details></div>    <div id="dir-assignments" class="directory-screen"><div class="directory-table-head"><h3>Закрепления</h3><span id="directoryTotal-assignments" class="muted"></span></div><div class="scroll"><table class="directory-data"><thead id="directoryHead-assignments"></thead><tbody id="directoryRows-assignments"></tbody></table></div><details class="directory-edit"><summary>Добавить / изменить</summary><div class="directory-edit-content"><h2>Закрепление водителей за автомобилями</h2>
+    <p class="muted">За автомобилем можно закрепить несколько водителей. Для каждого водителя назначается один автомобиль по умолчанию. При оформлении новой путёвки водитель может выбрать любую другую машину.</p>
+    <div class="grid"><div><label>Водитель</label><select id="assignDriver" onchange="renderAssignments()"></select></div><div><label>Закрепить автомобиль</label><select id="assignCar"></select></div></div>
+    <button onclick="assignCarToDriver()">Закрепить</button>
+    <div id="assignments"></div>
+</div></details></div><div id="dir-makes" class="directory-screen">
+ <div class="directory-table-head"><h3>Производители автомобилей</h3><span id="directoryTotal-makes" class="muted"></span></div>
+ <div class="scroll"><table class="directory-data catalog-makes-table"><thead><tr><th>Производитель</th><th>Страна</th></tr></thead><tbody id="catalogRows-makes"></tbody></table></div><div class="make-bottom-actions"><button type="button" onclick="saveMakeRow()">Записать</button><button type="button" class="secondary" onclick="cancelMakeRow()">ОК</button><button type="button" class="secondary" onclick="openDirectory('menu')">Закрыть</button><button type="button" onclick="openRelatedCatalog('models')">Модели автомобилей</button><button type="button" onclick="openRelatedCatalog('engines')">Двигатели</button><button type="button" onclick="importUazCatalog()">Загрузить каталог УАЗ</button></div><p class="muted" id="makeSelectionMessage">Выберите производителя в таблице. Чтобы изменить строку, нажмите на неё повторно.</p>
+</div>
+<div id="dir-models" class="directory-screen">
+ <div class="directory-table-head"><h3 id="modelsDirectoryTitle">Модели автомобилей</h3><span id="directoryTotal-models" class="muted"></span></div>
+ <div class="scroll"><table class="directory-data"><thead><tr><th>Производитель</th><th>Модель</th><th>Индекс</th><th>Тип</th><th>Статус</th><th>Действия</th></tr></thead><tbody id="catalogRows-models"></tbody></table></div>
+ <div id="modelsReturnBar" class="hidden"><button type="button" class="secondary" onclick="openDirectory('makes')">← К производителям</button></div><div class="catalog-editor"><h4 id="catalogTitle-models">Добавить модель</h4><input type="hidden" id="catalogId-models"><div class="grid"><label>Производитель<select id="catalogModelMake"></select></label><label>Модель<input id="catalogModelName" placeholder="Например, Хантер"></label><label>Индекс<input id="catalogModelIndex"></label><label>Тип<input id="catalogModelKind"></label><label>Статус<input id="catalogModelStatus"></label><label>Источник<input id="catalogModelSource"></label></div><div class="car-doc-actions"><button type="button" onclick="saveCatalog('models')">Сохранить</button><button type="button" class="secondary" onclick="clearCatalog('models')">Очистить</button></div></div>
+</div>
+<div id="dir-variants" class="directory-screen"><div class="directory-table-head"><h3 id="variantsTitle">Модификации</h3><span id="directoryTotal-variants"></span></div><div class="scroll"><table class="directory-data"><thead><tr><th>Производитель</th><th>Модель</th><th>Комплектация</th><th>Индекс</th><th>Источник</th><th>Действие</th></tr></thead><tbody id="catalogRows-variants"></tbody></table></div><div class="catalog-editor"><h4 id="variantTitle">Добавить модификацию</h4><input type="hidden" id="variantId"><div class="grid"><label>Модель<select id="variantModel" onchange="variantEngineOptions()"></select></label><label>Название<input id="variantName"></label><label>Заводской индекс<input id="variantIndex"></label><label>Комплектация<input id="variantTrim"></label><label>Год источника<input id="variantYear"></label><label>Источник URL<input id="variantSource"></label><label>Статус проверки<input id="variantStatus"></label></div><h4>Характеристики</h4><div class="grid"><label>Двигатель<select id="variantEngine"></select></label><label>Топливо<input id="variantFuel"></label><label>КПП<input id="variantGearbox"></label><label>Привод<input id="variantDrive"></label><label>Масса, кг<input id="variantMass" type="number" min="0"></label><label>Примечание<input id="variantNotes"></label></div><div class="car-doc-actions"><button onclick="saveVariant()">Сохранить</button><button class="secondary" onclick="clearVariant()">Очистить</button><button class="secondary" onclick="openDirectory('models',true)">← К моделям</button></div></div></div><div id="dir-engines" class="directory-screen">
+ <div class="directory-table-head"><h3 id="enginesDirectoryTitle">Двигатели</h3><span id="directoryTotal-engines" class="muted"></span></div>
+ <div class="scroll"><table class="directory-data"><thead><tr><th>Производитель</th><th>Двигатель</th><th>Тип</th><th>Топливо</th><th>Объём, см³</th><th>кВт</th><th>л. с.</th><th>Действие</th></tr></thead><tbody id="catalogRows-engines"></tbody></table></div>
+ <div id="enginesReturnBar" class="hidden"><button type="button" class="secondary" onclick="openDirectory('makes')">← К производителям</button></div><div class="catalog-editor"><h4 id="catalogTitle-engines">Добавить двигатель</h4><input type="hidden" id="catalogId-engines"><div class="grid"><label>Производитель<select id="catalogEngineMake"></select></label><label>Модель двигателя<input id="catalogEngineName"></label><label>Тип двигателя<input id="catalogEngineType" placeholder="Бензиновый / дизельный"></label><label>Топливо<input id="catalogEngineFuel" placeholder="АИ-95 / ДТ"></label><label>Объём, см³<input id="catalogEngineVolume" type="number" min="0" step="1" inputmode="numeric"></label><label>Мощность, кВт<input id="catalogEngineKw" type="number" min="0" step="0.01" inputmode="decimal"></label><label>Мощность, л. с.<input id="catalogEngineHp" type="number" min="0" step="0.01" inputmode="decimal"></label></div><div class="car-doc-actions"><button type="button" onclick="saveCatalog('engines')">Сохранить</button><button type="button" class="secondary" onclick="clearCatalog('engines')">Очистить</button></div></div>
+</div><div id="dir-cars" class="directory-screen"><div class="directory-table-head"><h3>Журнал: Автомобили</h3><span id="directoryTotal-cars" class="muted"></span></div>
+<div style="margin:8px 0"><button type="button" class="secondary" onclick="importOrderCars2021()">Добавить автомобили из приказа (2021)</button></div>
+<div class="cars-journal-actions" role="toolbar" aria-label="Действия с автомобилями">
+<button type="button" title="Добавить автомобиль" aria-label="Добавить" onclick="registryAdd('cars')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<button type="button" title="Открыть карточку" aria-label="Открыть" onclick="carJournalAction('view')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8z"/></svg></button>
+<button type="button" title="Изменить автомобиль" aria-label="Изменить" onclick="carJournalAction('edit')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16 4l4 4L9 19l-5 1 1-5L16 4z"/></svg></button>
+<button type="button" title="Удалить автомобиль" aria-label="Удалить" onclick="carJournalAction('delete')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9L2 12l7-8z"/><path d="m12 9 5 6m0-6-5 6"/></svg></button>
+<button type="button" title="Обновить" aria-label="Обновить" onclick="renderDirectoryTables()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M19 12a7 7 0 1 1-2.3-5.3L20 12"/></svg></button>
+<button type="button" title="Печать списка" aria-label="Печать" onclick="printCarsDirectory()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg></button>
+<button type="button" title="Экспорт CSV" aria-label="Экспорт" onclick="exportCarsDirectory()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m0 0 5 5m-5-5L7 8"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></button>
+<button type="button" title="Поиск" aria-label="Поиск" onclick="focusCarsSearch()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+</div>
+<div class="cars-journal-filters"><label>Подразделение<select id="carsJournalDept" onchange="renderDirectoryTables()"><option value="">Все подразделения</option></select></label><label>Поиск<input type="search" id="carsJournalSearch" placeholder="Госномер или модель…" oninput="renderDirectoryTables()"></label></div><div class="scroll"><table class="directory-data"><thead id="directoryHead-cars"></thead><tbody id="directoryRows-cars"></tbody></table></div><section id="carCard" class="car-card hidden" aria-label="Карточка автомобиля"><div class="car-card-header"><h3 id="carCardTitle">Карточка автомобиля</h3><button class="secondary" type="button" onclick="closeCarCard()" aria-label="Закрыть карточку">×</button></div><div class="car-tabs" role="tablist" aria-label="Разделы автомобиля"><button class="active" type="button" onclick="openCarTab('main')" data-car-tab="main">Основная</button><button type="button" onclick="openCarTab('owner')" data-car-tab="owner">Собственник</button><button type="button" onclick="openCarTab('docs')" data-car-tab="docs">Документы</button><button type="button" onclick="openCarTab('specs')" data-car-tab="specs">Характеристики</button></div><div id="carCardFields" class="car-card-fields"></div><p id="carCardStatus" class="muted" role="status"></p><div class="car-card-actions"><button type="button" onclick="saveCarCard()">Сохранить</button><button type="button" class="secondary" onclick="closeCarCard()">Закрыть</button></div></section><details class="directory-edit"><summary>Добавить / изменить</summary><div class="directory-edit-content"><h2>Новый автомобиль</h2><p class="muted">Для создания достаточно госномера. Документы можно заполнить сразу, а одометр, топливо и нормы — позже, перед первой путёвкой.</p><div class="grid"><div><label>Госномер</label><input id="newPlate"></div><div><label>Модель</label><input id="newModel"></div><div><label>Исходный одометр, км</label><input id="newOdo" type="number" min="0" step="1" inputmode="numeric"></div><div><label>Исходный остаток, л</label><input id="newBalance" type="number" min="0" step="0.0001" inputmode="decimal"></div><div><label>Подразделение</label><select id="newCarDept"></select></div><div><label>Летняя норма, л/100 км</label><input id="newSummer" type="number" min="0" step="0.001"></div><div><label>Зимняя норма, л/100 км</label><input id="newWinter" type="number" min="0" step="0.001"></div><div><label>Дата начала норм</label><input id="newFrom" type="date"></div><div><label>Основание (приказ)</label><input id="newOrder"></div></div><button onclick="addCar()">Создать и открыть документы →</button></div></details></div><div id="dir-calendar" class="directory-screen">
+<div class="directory-table-head"><h3>Производственный календарь РФ</h3></div>
+<div class="calendar-directory-controls"><label for="garageCalendarYear">Год</label><select id="garageCalendarYear" onchange="renderGarageCalendarDirectory()"></select><button type="button" onclick="loadGarageCalendarDirectory()">Загрузить / обновить год</button></div>
+<p class="muted" id="garageCalendarStatus">Выберите год. Календарь загружается один раз на весь год.</p>
+<div id="garageCalendarMonths" class="garage-calendar-months"></div>
+<p class="muted">Выходные и праздничные нерабочие дни выделяются при печати журнала учёта пробегов и топлива. Данные хранятся вместе с базой программы на этом устройстве.</p>
+</div><div id="dir-norms" class="directory-screen"><div class="directory-table-head"><h3>Нормы ГСМ</h3><span id="directoryTotal-norms" class="muted"></span></div><div class="scroll"><table class="directory-data"><thead id="directoryHead-norms"></thead><tbody id="directoryRows-norms"></tbody></table></div><details class="directory-edit"><summary>Добавить / изменить</summary><div class="directory-edit-content"><h2>Изменить нормы (с историей)</h2><div class="grid"><div><label>Автомобиль</label><select id="normCar"></select></div><div><label>Действуют с</label><input type="date" id="normFrom"></div><div><label>Лето, л/100 км</label><input type="number" min="0" step="0.001" id="normSummer"></div><div><label>Зима, л/100 км</label><input type="number" min="0" step="0.001" id="normWinter"></div><div><label>Номер приказа</label><input id="normOrder"></div></div><button onclick="addNorm()">Добавить версию нормы</button><button type="button" class="secondary" onclick="importSummerNorms2021()">Занести 12 летних норм из приказа (01.05.2021)</button><p class="muted">Импорт сопоставляет госномера с существующими автомобилями; отсутствующие машины не создаёт. Зимние нормы не задаются этим приказом.</p><div id="normHistory" class="scroll"></div><hr><h2>Общий зимний период</h2><div class="grid"><div><label>Начало (ММ-ДД)</label><input id="winterStart" placeholder="11-01"></div><div><label>Конец (ММ-ДД)</label><input id="winterEnd" placeholder="03-31"></div></div><button onclick="saveSeasons()">Сохранить период</button><p class="muted">Даты зимнего периода могут переходить через Новый год. Изменение настроек влияет на незакрытые расчёты; для эксплуатации потребуется версионирование календаря сезонов и закрытие месяцев.</p></div></details></div></section><section id="appSettings" class="panel hidden" aria-label="Настройки"></section><div id="restoreBackupPanel" class="hidden" style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:10000;background:rgba(0,0,0,.45);padding:20px"><div style="background:white;color:#182334;border-radius:12px;padding:20px;max-width:420px;margin:15vh auto"><h2>Восстановить резервную копию</h2><p>Выберите файл JSON. Данные будут заменены только после подтверждения.</p><input id="restoreBackupFile" type="file" accept=".json,application/json" onchange="restoreLocalBackup(event)"><button type="button" class="secondary" onclick="document.getElementById('restoreBackupPanel').classList.add('hidden')">Отмена</button></div></div></main><div id="sheetPicker" class="sheet-picker hidden" role="dialog" aria-modal="true" aria-labelledby="sheetPickerTitle" onclick="if(event.target===this)closeSheetPicker()"><div class="sheet-picker-panel"><div class="sheet-picker-head"><h3 id="sheetPickerTitle">Выбор</h3><button type="button" class="secondary" onclick="closeSheetPicker()" aria-label="Закрыть">×</button></div><input id="sheetPickerSearch" autocomplete="off" placeholder="Поиск" oninput="renderSheetPicker()" onkeydown="sheetPickerKeys(event)"><div id="sheetPickerResults" class="sheet-picker-results" role="listbox"></div><div class="sheet-picker-footer"><button type="button" class="secondary" onclick="closeSheetPicker()">Отмена</button></div></div></div><div class="foot">АЛЛО ГАРАЖ · Safari 12 · v0.7.28-legacy.1 · не заменяет утверждённый путевой лист и бухгалтерские документы</div><script src="./polyfills.js?v=0.7.28-legacy.1"></script><script src="./xlsx.js?v=0.7.28-legacy.1"></script><script src="./app.js?v=0.7.28-legacy.1"></script></body></html>

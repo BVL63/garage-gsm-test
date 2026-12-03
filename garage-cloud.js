@@ -5,6 +5,7 @@ var GarageCloud = (function () {
   var publicKey = 'sb_publishable_dfQUtQ8yLi0y-fX-rHCx2w_LUgpRdEd';
   var prefix = /\/legacy\//.test(location.pathname) ? 'garage.legacy.cloud.' : 'garage.test.cloud.';
   var session = JSON.parse(localStorage.getItem(prefix + 'session') || 'null');
+  var importStatus, importButton, importing = false;
   var status, panel, busy = false, timer, blocked = false;
   var dict = function () { return Object.create(null); };
   var keyOf = function (r) { return JSON.stringify([r.collection, r.record_id]); };
@@ -85,7 +86,7 @@ var GarageCloud = (function () {
   function index(base){var idx=dict();Object.keys(base).forEach(function(k){var r=base[k];(idx[r.collection] || (idx[r.collection]=dict()))[r.record_id]=r.revision;});return idx;}
   function schedule(){if(session){message('Есть локальные изменения');clearTimeout(timer);timer=setTimeout(function(){sync(false);},900);}}
   async function sync(manual) {
-    if(!session || busy || blocked) return;
+    if(!session || busy || importing || blocked) return;
     if(!navigator.onLine){message('Без сети · изменения на устройстве');return;}
     if(!manual && (document.activeElement.matches('input,select,textarea') || !document.getElementById('entryEdit').classList.contains('hidden'))) return;
     busy=true;
@@ -145,17 +146,48 @@ var GarageCloud = (function () {
     }catch(e){message(e.message);}finally{busy=false;}
   }
   async function initialImport(){
-    if(busy || !session || session.role!=='admin')return;
-    var raw=localStorage.getItem(LOCAL_KEY) || localStorage.getItem('garage_gsm_proto_v1');
-    if(!raw){message('Локальная база для импорта отсутствует');return;}
-    var source=JSON.parse(raw), rows=Object.values(records(source));
-    if(!confirm('Загрузить локальную базу в общий гараж? Автомобилей: '+(source.cars||[]).length+', путевых листов: '+(source.entries||[]).length+'. Импорт возможен только в пустую облачную базу.'))return;
-    busy=true;
-    try {await rpc('initial_import',{rows:rows});message('Импорт завершён');}
-    catch(e){message(e.message);return;}finally{busy=false;}
-    await sync(true);
+    if(importing)return;
+    importing=true;
+    importButton.disabled=true;
+    var committed=false;
+    try {
+      if(!session || session.role!=='admin')throw Error('Требуется вход под администратором.');
+      var sourceKey=LOCAL_KEY;
+      var raw=localStorage.getItem(sourceKey);
+      if(raw===null){
+        sourceKey='garage_gsm_proto_v1';
+        raw=localStorage.getItem(sourceKey);
+      }
+      if(raw===null)throw Error('Локальный журнал не найден в этом браузере и на этом адресе.');
+      var source;
+      try {source=JSON.parse(raw);} catch(e){throw Error('Некорректный JSON в локальном журнале '+sourceKey);}
+      if(!source || !['cars','drivers','entries'].every(function(k){return Array.isArray(source[k]);}))
+        throw Error('В локальном журнале отсутствуют списки автомобилей, водителей или путевых листов.');
+      var rows=Object.values(records(source));
+      var others=rows.length-source.cars.length-source.drivers.length-source.entries.length;
+      var counts='Автомобилей: '+source.cars.length+', водителей: '+source.drivers.length+', путевых листов: '+source.entries.length+', других записей: '+others+'. Всего: '+rows.length+'.';
+      if(!rows.length)throw Error('Локальный журнал пуст.');
+      importStatus.textContent=counts;
+      if(!confirm(counts+'\nЗагрузить эти записи из локального журнала в общий гараж?')){
+        importStatus.textContent='Импорт отменён. '+counts;return;
+      }
+      if(!navigator.onLine)throw Error('Нет подключения к интернету.');
+      importStatus.textContent='Ожидание завершения текущей синхронизации…';
+      var until=Date.now()+30000;
+      while(busy){
+        if(Date.now()>=until)throw Error('Синхронизация ещё выполняется. Повторите импорт после её завершения.');
+        await new Promise(function(resolve){setTimeout(resolve,100);});
+      }
+      importStatus.textContent='Загрузка в Supabase… '+counts;
+      var written=await rpc('initial_import',{rows:rows});
+      if(written!==rows.length)throw Error('Сервер вернул неожиданное число записей: '+written+'. Проверьте журнал через «Обновить».');
+      committed=true;
+      importStatus.textContent='Импорт завершён. '+counts;
+    }catch(e){importStatus.textContent='Импорт: '+e.message;}
+    finally{importing=false;importButton.disabled=false;}
+    if(committed)await sync(false);
   }
-  function button(label,handler,parent){var b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=handler;parent.appendChild(b);}
+  function button(label,handler,parent){var b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=handler;parent.appendChild(b);return b;}
   function init(){
     var host=document.getElementById('appSettings');panel=document.createElement('div');host.appendChild(panel);
     status=document.createElement('span');status.setAttribute('role','status');document.querySelector('header').appendChild(status);
@@ -163,7 +195,8 @@ var GarageCloud = (function () {
     panel.appendChild(document.createTextNode(({admin:'Администратор',manager:'Заведующий гаражом',driver:'Водитель'})[session.role]+' · '+session.user.email));
     button('Обновить',function(){sync(true);},panel);
     if(session.role==='admin'){
-      button('Импорт локальной базы',initialImport,panel);
+      importButton=button('Импорт локальной базы',initialImport,panel);
+      importStatus=document.createElement('p');importStatus.setAttribute('role','status');panel.appendChild(importStatus);
       button('Назначить роль',async function(){
         var target=prompt('UID существующей учётной записи Supabase');if(!target)return;
         var role=prompt('Роль: admin — администратор, manager — заведующий, driver — водитель');
@@ -179,7 +212,7 @@ var GarageCloud = (function () {
         try{await rpc('assign_role',{target:target.trim(),assigned_role:role,driver_key:driver});message('Роль назначена');}catch(e){message(e.message);}
       },panel);
     }
-    button('Выйти',function(){if(!busy){localStorage.removeItem(prefix+'session');location.reload();}},panel);
+    button('Выйти',function(){if(!busy && !importing){localStorage.removeItem(prefix+'session');location.reload();}},panel);
     window.addEventListener('online',function(){sync(false);});
     window.addEventListener('offline',function(){message('Без сети · изменения на устройстве');});
     setInterval(function(){if(!document.hidden)sync(false);},30000);

@@ -9,7 +9,7 @@ const acorn = require('acorn');
 const { JSDOM } = require('jsdom');
 
 const output = path.resolve(__dirname, '..');
-const version = '0.7.28-legacy.1';
+const version = '0.7.28-legacy.2';
 const targets = { safari: '12', ios: '12' };
 let html = fs.readFileSync(path.join(output, '..', 'index.html'), 'utf8').replace(/\r\n/g, '\n');
 function replaceOnce(input, from, to) {
@@ -17,6 +17,7 @@ function replaceOnce(input, from, to) {
   return input.replace(from, () => to);
 }
 const scriptPattern = /<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/xlsx\/0\.18\.5\/xlsx\.full\.min\.js"><\/script><script>([\s\S]*?)<\/script>/;
+html = replaceOnce(html, 'id="restoreBackupFile" type="file" accept=".json,application/json"', 'id="restoreBackupFile" type="file"');
 const scripts = html.match(scriptPattern);
 assert.ok(scripts);
 assert.equal((html.match(/<script\b/g) || []).length, 2);
@@ -36,14 +37,8 @@ app = replaceOnce(app, restore, `  if(backup?.format && (backup.format!=='allo-g
 app = replaceOnce(app, 'const raw=localStorage.getItem(KEY);', 'const raw=JSON.stringify(db);');
 app = replaceOnce(app, "const existing=JSON.parse(localStorage.getItem(KEY)||'null');", 'const existing=db;');
 app = replaceOnce(app, "  document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);", `  if(window.legacyBackupWindow){
-    const preview=window.legacyBackupWindow();
-    if(!preview){URL.revokeObjectURL(url);return alert('Разрешите открытие вкладок Safari и повторите попытку.');}
-    preview.document.title=link.download;
-    const instruction=preview.document.createElement('p');
-    instruction.textContent='Для сохранения откройте JSON и выберите «Поделиться» → «Сохранить в Файлы».';
-    link.textContent='Открыть JSON';
-    preview.document.body.appendChild(instruction);
-    preview.document.body.appendChild(link);
+    URL.revokeObjectURL(url);
+    window.legacyBackupWindow(blob, link.download);
   }else{
     document.body.appendChild(link);link.click();link.remove();
     setTimeout(()=>URL.revokeObjectURL(url),60000);

@@ -15,7 +15,36 @@
 });
 
 if (!('download' in document.createElement('a'))) {
-  window.legacyBackupWindow = function () { return window.open('about:blank', '_blank'); };
+  window.legacyBackupWindow = function (blob, name) {
+    var preview = window.open('about:blank', '_blank');
+    if (!preview) return alert('Разрешите открытие вкладок Safari и повторите сохранение.');
+    var page = preview.document;
+    page.title = name;
+    page.body.textContent = 'Подготовка файла…';
+    Promise.resolve().then(function () {
+      return navigator.serviceWorker.register('./backup-worker.js', {scope: './'});
+    }).then(function () {
+      return navigator.serviceWorker.ready;
+    }).then(function () {
+      var url = new URL('./backup-files/' + name, location.href);
+      url.searchParams.set('id', Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'));
+      return caches.open('allo-legacy-json-v2').then(function (cache) {
+        return cache.put(url.href, new Response(blob, {headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Content-Disposition': 'attachment; filename="' + name + '"',
+          'Cache-Control': 'no-store'
+        }})).then(function () {
+          page.body.textContent = 'Откройте файл и выберите «Поделиться» → «Сохранить в Файлы». ';
+          var link = page.createElement('a');
+          link.href = url.href;
+          link.textContent = name;
+          page.body.appendChild(link);
+        });
+      });
+    }).catch(function () {
+      page.body.textContent = 'Safari не смог подготовить файл. Откройте приложение в обычной вкладке Safari и повторите сохранение.';
+    });
+  };
 }
 
 function legacySyncLayout() {
@@ -67,7 +96,7 @@ applyInterfaceMode();
 for (const query of [tabletLayoutQuery, desktopLayoutQuery]) {
   if (query.addEventListener) query.addEventListener('change', applyInterfaceMode);else if (query.addListener) query.addListener(applyInterfaceMode);
 }
-const LEGACY_VERSION = '0.7.28-legacy.1';
+const LEGACY_VERSION = '0.7.28-legacy.2';
 function showUpdateNotice(message, isError = false) {
   const notice = document.getElementById('updateNotice');
   if (!notice) return;
@@ -134,17 +163,8 @@ function exportLocalBackup() {
     const stamp = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + '_' + pad(now.getHours()) + '-' + pad(now.getMinutes()) + '-' + pad(now.getSeconds());
     link.download = 'ALLO_GARAGE_' + stamp + '.json';
     if (window.legacyBackupWindow) {
-      const preview = window.legacyBackupWindow();
-      if (!preview) {
-        URL.revokeObjectURL(url);
-        return alert('Разрешите открытие вкладок Safari и повторите попытку.');
-      }
-      preview.document.title = link.download;
-      const instruction = preview.document.createElement('p');
-      instruction.textContent = 'Для сохранения откройте JSON и выберите «Поделиться» → «Сохранить в Файлы».';
-      link.textContent = 'Открыть JSON';
-      preview.document.body.appendChild(instruction);
-      preview.document.body.appendChild(link);
+      URL.revokeObjectURL(url);
+      window.legacyBackupWindow(blob, link.download);
     } else {
       document.body.appendChild(link);
       link.click();

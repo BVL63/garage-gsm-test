@@ -21,6 +21,7 @@ class LocalAssets extends ResourceLoader {
 }
 async function run() {
   const errors = [], alerts = [];
+  let cachedResponse, cachedUrl;
   let file, download, confirmation = true, preview;
   const console = new VirtualConsole();
   console.on('jsdomError', error => errors.push(error));
@@ -44,6 +45,12 @@ async function run() {
       });
       w.URL.createObjectURL = blob => { file = blob; return 'blob:https://bvl63.github.io/mock'; };
       w.URL.revokeObjectURL = () => {};
+      w.Response = Response;
+      w.navigator.serviceWorker = { register: async () => {}, ready: Promise.resolve({}) };
+      w.caches = {open: async () => ({put: async (url, response) => {
+        cachedUrl = url;
+        cachedResponse = response;
+      }})};
       w.open = () => {
         preview = w.document.implementation.createHTMLDocument();
         return { document: preview };
@@ -103,7 +110,14 @@ async function run() {
     assert.match(element('updateNotice').textContent, /актуальна/);
     menu('backup');
     download = JSON.parse(await file.text());
-    assert.equal(preview.querySelector('a').href, 'blob:https://bvl63.github.io/mock');
+    await new Promise(resolve => setImmediate(resolve));
+    const link = preview.querySelector('a');
+    assert.match(link.textContent, /^ALLO_GARAGE_[0-9_-]+\.json$/);
+    assert.equal(link.href, cachedUrl);
+    assert.equal(new URL(cachedUrl).pathname.split('/').pop(), link.textContent);
+    assert.equal(cachedResponse.headers.get('Content-Disposition'), 'attachment; filename="' + link.textContent + '"');
+    assert.match(cachedResponse.headers.get('Content-Type'), /application\/json/);
+    assert.equal(element('restoreBackupFile').hasAttribute('accept'), false);
     assert.equal(download.format, 'allo-garage-backup');
     assert.equal(download.version, 1);
     assert.deepEqual(download.data, saved);
@@ -111,7 +125,7 @@ async function run() {
     menu('restore');
     assert.ok(visible('restoreBackupPanel'));
     const restore = data => w.restoreLocalBackup({
-      target: { value: '', files: [new w.File([JSON.stringify(data)], 'backup.json')] }
+      target: { value: '', files: [new w.File([JSON.stringify(data)], 'unknown')] }
     });
     await restore({ format: 'invalid' });
     assert.match(alerts.pop(), /Неизвестный формат/);

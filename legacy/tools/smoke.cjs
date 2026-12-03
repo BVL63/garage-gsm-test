@@ -111,12 +111,12 @@ async function run() {
     menu('backup');
     download = JSON.parse(await file.text());
     await new Promise(resolve => setImmediate(resolve));
-    const link = preview.querySelector('a');
-    assert.match(link.textContent, /^ALLO_GARAGE_[0-9_-]+\.json$/);
-    assert.equal(link.href, cachedUrl);
-    assert.equal(new URL(cachedUrl).pathname.split('/').pop(), link.textContent);
-    assert.equal(cachedResponse.headers.get('Content-Disposition'), 'attachment; filename="' + link.textContent + '"');
-    assert.match(cachedResponse.headers.get('Content-Type'), /application\/json/);
+    const dialog = d.querySelector('section[role="dialog"] textarea').parentNode;
+    await new Promise(resolve => setTimeout(resolve, 20));
+    assert.deepEqual(JSON.parse(dialog.querySelector('textarea').value), download);
+    assert.match(dialog.querySelector('a').href, /^shortcuts:\/\/import-shortcut/);
+    assert.equal(dialog.querySelector('button').disabled, false);
+    dialog.querySelector('button:last-child').click();
     assert.equal(element('restoreBackupFile').hasAttribute('accept'), false);
     assert.equal(download.format, 'allo-garage-backup');
     assert.equal(download.version, 1);

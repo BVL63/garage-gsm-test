@@ -9,7 +9,7 @@ const acorn = require('acorn');
 const { JSDOM } = require('jsdom');
 
 const output = path.resolve(__dirname, '..');
-const version = '0.7.28-legacy.2';
+const version = '0.7.28-legacy.3';
 const targets = { safari: '12', ios: '12' };
 let html = fs.readFileSync(path.join(output, '..', 'index.html'), 'utf8').replace(/\r\n/g, '\n');
 function replaceOnce(input, from, to) {

@@ -16,34 +16,47 @@
 
 if (!('download' in document.createElement('a'))) {
   window.legacyBackupWindow = function (blob, name) {
-    var preview = window.open('about:blank', '_blank');
-    if (!preview) return alert('Разрешите открытие вкладок Safari и повторите сохранение.');
-    var page = preview.document;
-    page.title = name;
-    page.body.textContent = 'Подготовка файла…';
-    Promise.resolve().then(function () {
-      return navigator.serviceWorker.register('./backup-worker.js', {scope: './'});
-    }).then(function () {
-      return navigator.serviceWorker.ready;
-    }).then(function () {
-      var url = new URL('./backup-files/' + name, location.href);
-      url.searchParams.set('id', Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'));
-      return caches.open('allo-legacy-json-v2').then(function (cache) {
-        return cache.put(url.href, new Response(blob, {headers: {
-          'Content-Type': 'application/json; charset=utf-8',
-          'Content-Disposition': 'attachment; filename="' + name + '"',
-          'Cache-Control': 'no-store'
-        }})).then(function () {
-          page.body.textContent = 'Откройте файл и выберите «Поделиться» → «Сохранить в Файлы». ';
-          var link = page.createElement('a');
-          link.href = url.href;
-          link.textContent = name;
-          page.body.appendChild(link);
-        });
-      });
-    }).catch(function () {
-      page.body.textContent = 'Safari не смог подготовить файл. Откройте приложение в обычной вкладке Safari и повторите сохранение.';
-    });
+    var panel = document.createElement('section');
+    panel.setAttribute('role', 'dialog');
+    panel.style.cssText = 'position:fixed;top:5%;left:4%;right:4%;max-height:85%;overflow:auto;background:white;padding:18px;z-index:20000;border:2px solid #18324c';
+    var title = document.createElement('h2');
+    title.textContent = 'Сохранить резервную копию';
+    panel.appendChild(title);
+    var info = document.createElement('p');
+    info.textContent = 'При первом сохранении добавьте команду ALLO-GARAGE в приложение «Команды». Затем нажмите «Выбрать папку».';
+    panel.appendChild(info);
+    var install = document.createElement('a');
+    install.href = 'shortcuts://import-shortcut?name=ALLO-GARAGE&url=' + encodeURIComponent(new URL('./ALLO-GARAGE.shortcut', location.href).href);
+    install.textContent = 'Добавить команду ALLO-GARAGE';
+    panel.appendChild(install);
+    var field = document.createElement('textarea');
+    field.readOnly = true;
+    field.style.cssText = 'display:block;width:100%;margin:12px 0;font-size:16px';
+    field.setAttribute('aria-label', 'JSON резервной копии');
+    panel.appendChild(field);
+    var save = document.createElement('button');
+    save.textContent = 'Выбрать папку';
+    save.disabled = true;
+    panel.appendChild(save);
+    blob.text().then(function (json) {
+      field.value = json;
+      save.disabled = false;
+    }).catch(function () { info.textContent = 'Не удалось прочитать копию. Повторите сохранение.'; });
+    save.onclick = function () {
+      field.focus();
+      field.select();
+      field.setSelectionRange(0, field.value.length);
+      if (!document.execCommand('copy')) {
+        info.textContent = 'Выберите «Скопировать» для выделенного JSON, затем запустите ALLO-GARAGE в приложении «Команды».';
+        return;
+      }
+      location.href = 'shortcuts://run-shortcut?name=ALLO-GARAGE&input=clipboard';
+    };
+    var close = document.createElement('button');
+    close.textContent = 'Закрыть';
+    close.onclick = function () { panel.remove(); };
+    panel.appendChild(close);
+    document.body.appendChild(panel);
   };
 }
 

@@ -1,0 +1,12 @@
+const assert = require('node:assert/strict');
+const merge = require('../../garage-reconcile');
+const base = {id:'demo', km:10}, local = {id:'demo', km:11}, cloud = {id:'demo', km:12};
+const row = payload => ({revision:2, payload, deleted:false});
+assert.equal(merge(base,local,row(cloud)).action,'conflict');
+assert.equal(merge(base,null,row(cloud)).action,'conflict');
+assert.equal(merge(base,local,{revision:3,deleted:true}).action,'conflict');
+assert.deepEqual(merge(base,local,row(base)),{action:'send',expectedRevision:2,value:local});
+assert.deepEqual(merge(base,base,row(cloud)),{action:'receive',revision:2,value:cloud});
+assert.equal(merge(base,local,row({km:11,id:'demo'})).action,'acknowledge');
+assert.equal(merge(null,local,null).expectedRevision,0);
+console.log('7 anonymized reconciliation cases passed');

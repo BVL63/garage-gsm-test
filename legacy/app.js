@@ -83,7 +83,8 @@ legacyViewport();
 window.addEventListener('resize', legacyViewport);
 
 const SOURCE_KEY = 'garage_gsm_proto_v1';
-const KEY = 'garage_gsm_proto_v1_legacy';
+const LOCAL_KEY = 'garage_gsm_proto_v1_legacy';
+const KEY = GarageCloud.key(LOCAL_KEY);
 /* Reserve the footer's actual rendered height, including iPhone safe-area padding. */
 (function initFooterAnchor() {
   const footer = document.querySelector('.foot');
@@ -109,7 +110,7 @@ applyInterfaceMode();
 for (const query of [tabletLayoutQuery, desktopLayoutQuery]) {
   if (query.addEventListener) query.addEventListener('change', applyInterfaceMode);else if (query.addListener) query.addListener(applyInterfaceMode);
 }
-const LEGACY_VERSION = '0.7.28-legacy.3';
+const LEGACY_VERSION = '0.8.0-legacy.1';
 function showUpdateNotice(message, isError = false) {
   const notice = document.getElementById('updateNotice');
   if (!notice) return;
@@ -231,6 +232,9 @@ window.addEventListener('online', updateOfflineFlag);
 window.addEventListener('offline', updateOfflineFlag);
 window.addEventListener('load', () => {
   updateOfflineFlag();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', {
+    scope: './'
+  }).catch(console.warn);
 });
 let db;
 const $ = id => document.getElementById(id);
@@ -245,7 +249,7 @@ function init() {
   prepareRegistryLayout();
   try {
     var _localStorage$getItem;
-    db = JSON.parse((_localStorage$getItem = localStorage.getItem(KEY)) !== null && _localStorage$getItem !== void 0 ? _localStorage$getItem : localStorage.getItem(SOURCE_KEY));
+    db = JSON.parse((_localStorage$getItem = localStorage.getItem(KEY)) !== null && _localStorage$getItem !== void 0 ? _localStorage$getItem : KEY === LOCAL_KEY ? localStorage.getItem('garage_gsm_proto_v1') : null);
   } catch {}
   if (!db) db = {
     departments: [{
@@ -282,8 +286,10 @@ function init() {
 }
 ;
 function persist() {
+  if (!GarageCloud.canPersist(db)) return;
   try {
     localStorage.setItem(KEY, JSON.stringify(db));
+    GarageCloud.schedule();
   } catch (e) {
     alert('Браузер не разрешил сохранить данные. Откройте программу в Safari.');
   }
@@ -2834,7 +2840,9 @@ function startingValues(car) {
     odo: null,
     fuel: null
   };
-  const prev = lastVehicleEntry(car.id);
+  const prev = lastVehicleEntry(car.id),
+    cloudOpening = GarageCloud.opening(car.id, prev);
+  if (cloudOpening) return cloudOpening;
   return {
     odo: prev ? Number.isFinite(prev.odoEnd) ? prev.odoEnd : null : Number.isFinite(car.initialOdo) ? car.initialOdo : null,
     fuel: prev ? Number.isFinite(prev.fuelEnd) ? prev.fuelEnd : null : Number.isFinite(car.initialFuel) ? car.initialFuel : null
@@ -4256,6 +4264,7 @@ function lastEditableEntry(id) {
   const e = db.entries.find(x => x.id === id);
   if (!e) return 'Запись не найдена';
   if (isClosedEntry(e)) {
+    if (GarageCloud.role() && GarageCloud.role() !== 'admin') return 'Исправление закрытого листа доступно администратору';
     const latest = db.entries.filter(x => x.carId === e.carId && isClosedEntry(x)).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || '').localeCompare(a.createdAt || ''))[0];
     if ((latest === null || latest === void 0 ? void 0 : latest.id) !== e.id) return 'В режиме отладки можно исправить только последнюю закрытую путёвку автомобиля';
     if (db.entries.some(x => x.carId === e.carId && x.id !== e.id && x.date > e.date)) return 'Существуют более поздние путёвки автомобиля';

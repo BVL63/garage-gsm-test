@@ -9,22 +9,20 @@ const acorn = require('acorn');
 const { JSDOM } = require('jsdom');
 
 const output = path.resolve(__dirname, '..');
-const version = '0.7.28-legacy.3';
+const version = '0.8.0-legacy.1';
 const targets = { safari: '12', ios: '12' };
 let html = fs.readFileSync(path.join(output, '..', 'index.html'), 'utf8').replace(/\r\n/g, '\n');
 function replaceOnce(input, from, to) {
   assert.ok(input.includes(from), 'Source changed: ' + from);
   return input.replace(from, () => to);
 }
-const scriptPattern = /<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/xlsx\/0\.18\.5\/xlsx\.full\.min\.js"><\/script><script>([\s\S]*?)<\/script>/;
+const scriptPattern = /<script src="\.\/legacy\/xlsx\.js"><\/script><script>([\s\S]*?)<\/script>/;
 html = replaceOnce(html, 'id="restoreBackupFile" type="file" accept=".json,application/json"', 'id="restoreBackupFile" type="file"');
 const scripts = html.match(scriptPattern);
 assert.ok(scripts);
-assert.equal((html.match(/<script\b/g) || []).length, 2);
+assert.equal((html.match(/<script\b/g) || []).length, 4);
 let app = scripts[1];
-app = replaceOnce(app, "const KEY='garage_gsm_proto_v1';", "const SOURCE_KEY='garage_gsm_proto_v1';\nconst KEY='garage_gsm_proto_v1_legacy';");
-app = replaceOnce(app, 'db=JSON.parse(localStorage.getItem(KEY))', 'db=JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem(SOURCE_KEY))');
-app = replaceOnce(app, 'removeEmptyImportedWeekends();refresh();', 'refresh();');
+app = replaceOnce(app, "const LOCAL_KEY='garage_gsm_test_local';", "const SOURCE_KEY='garage_gsm_proto_v1';const LOCAL_KEY='garage_gsm_proto_v1_legacy';");
 app = replaceOnce(app, "const waybillInputModeKey='garage_waybill_input_mode';", "const waybillInputModeKey='garage_waybill_input_mode_legacy';");
 app = replaceOnce(app, "['driver','manager','settings','managerDetail','entryEdit','appSettings','documents'].forEach", "['driver','manager','settings','managerDetail','entryEdit','appSettings','documents','obdPanel','vacations'].forEach");
 app = replaceOnce(app, "new Date().toLocaleDateString('en-CA')", "((d)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date())");
@@ -43,7 +41,7 @@ app = replaceOnce(app, "  document.body.appendChild(link);link.click();link.remo
     document.body.appendChild(link);link.click();link.remove();
     setTimeout(()=>URL.revokeObjectURL(url),60000);
   }`);
-app = replaceOnce(app, " if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(err=>console.warn('Offline setup failed',err));", '');
+app = replaceOnce(app, " if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(err=>console.warn('Offline setup failed',err));", " if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(console.warn);");
 app = app.replace(/const APP_VERSION=.*?;\s*const TEST_BUILD_ID=.*?;/, `const LEGACY_VERSION='${version}';`);
 app = replaceOnce(app, "content.match(/const TEST_BUILD_ID='([^']+)'/)", 'content.match(/name="allo-garage-version" content="([^"]+)"/)');
 app = app.replace(/TEST_BUILD_ID/g, 'LEGACY_VERSION')
@@ -83,7 +81,7 @@ html = html.replace(scriptPattern,
 html = html.replace(/<link rel="(?:manifest|apple-touch-icon|icon)"[^>]*>/g, '');
 html = html.replace('<title>АЛЛО ГАРАЖ — ТЕСТ</title>', `<title>АЛЛО ГАРАЖ — Safari 12</title><meta name="allo-garage-version" content="${version}">`);
 html = html.replace('aria-label="Тестовая версия">ТЕСТ', 'aria-label="Версия Safari 12">Safari 12');
-html = html.replace('· ТЕСТ · v0.7.28 ·', `· Safari 12 · v${version} ·`);
+html = html.replace('· ТЕСТ · v0.8.0 ·', `· Safari 12 · v${version} ·`);
 html = html.replace(/onclick="(openDirectory|openRelatedCatalog)\(\\'([a-z]+)\\'\)"/g, `onclick="$1('$2')"`);
 html = html.replace('position:fixed;inset:0;z-index:10000', 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:10000');
 
@@ -152,3 +150,5 @@ for (const [file, content] of Object.entries({ 'index.html': html, 'app.js': com
   fs.writeFileSync(path.join(output, file), content);
 }
 console.log('Legacy ' + version + ': ' + imports.size + ' core-js modules');
+
+for (const name of ['garage-cloud.js','garage-reconcile.js','sw.js']) fs.copyFileSync(path.join(output,'..',name),path.join(output,name));

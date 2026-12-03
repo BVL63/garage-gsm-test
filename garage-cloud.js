@@ -30,6 +30,55 @@ var GarageCloud = (function () {
     }
     return request('/rest/v1/rpc/garage_' + name, body, session.access_token);
   }
+  function prepareImport(database) {
+    var changed=0, identical=0, missing=[], ambiguous=0, collisions=dict(), available=dict();
+    Object.keys(database).forEach(function (field) {
+      var rows=database[field];
+      if(!Array.isArray(rows))return;
+      var reserved=dict(), seen=dict(), duplicates=dict();
+      available[field]=reserved;collisions[field]=duplicates;
+      rows.forEach(function (row) {
+        if(row && typeof row.id==='string' && row.id)reserved[row.id]=true;
+      });
+      if(field==='editLog')return;
+      database[field]=rows.filter(function (row) {
+        if(!row || typeof row.id!=='string' || !row.id)return true;
+        var id=row.id, group=seen[id];
+        if(!group){seen[id]=[row];return true;}
+        if(group.some(function (first) {
+          return garageReconcile(null,row,{payload:first,revision:1}).action==='acknowledge';
+        })){identical++;return false;}
+        group.push(Object.assign({},row));
+        duplicates[id]=true;
+        var suffix=2, next;
+        do {next=id+'-import-'+suffix++;} while(reserved[next]);
+        reserved[next]=true;row.id=next;changed++;
+        return true;
+      });
+    });
+    function check(field,id,label) {
+      if(id==null || id==='')return;
+      if(!available[field] || !available[field][id])missing.push(label+' → '+field+' '+id);
+      else if(collisions[field][id])ambiguous++;
+    }
+    var links={entries:{carId:'cars',driverId:'drivers'},cars:{dept:'departments',makeId:'makes',modelId:'models',engineId:'engines',variantId:'variants'},drivers:{dept:'departments',defaultCarId:'cars'},models:{makeId:'makes'},variants:{modelId:'models',engineId:'engines'},obdReports:{carId:'cars'},vacationRequests:{driverId:'drivers'},vacations:{driverId:'drivers'},vacationSchedules:{driverId:'drivers'}};
+    Object.keys(links).forEach(function (field) {
+      (database[field]||[]).forEach(function (row) {
+        if(!row)return;
+        Object.keys(links[field]).forEach(function (key) {check(links[field][key],row[key],field+' '+row.id);});
+        if(field==='drivers' && Array.isArray(row.carIds))row.carIds.forEach(function (id) {check('cars',id,field+' '+row.id);});
+      });
+    });
+    return {changed:changed,identical:identical,missing:missing,ambiguous:ambiguous};
+  }
+  function repeatedIds(rows) {
+    var seen=dict();
+    return rows.some(function (row) {
+      if(!row || typeof row.id!=='string' || !row.id)return false;
+      if(seen[row.id])return true;
+      seen[row.id]=true;return false;
+    });
+  }
   function records(database) {
     var out = dict();
     function add(c,k,p) {
@@ -41,8 +90,9 @@ var GarageCloud = (function () {
     Object.keys(database).forEach(function (field) {
       var value = database[field];
       if (Array.isArray(value)) {
+        var byPosition=field==='editLog' && repeatedIds(value);
         value.forEach(function (item,i) {
-          if (item && typeof item.id === 'string' && item.id) add(field,item.id,item);
+          if (!byPosition && item && typeof item.id === 'string' && item.id) add(field,item.id,item);
           else add('list/'+field,i,{value:item});
         });
       } else if (value && typeof value === 'object') {
@@ -163,10 +213,14 @@ var GarageCloud = (function () {
       try {source=JSON.parse(raw);} catch(e){throw Error('Некорректный JSON в локальном журнале '+sourceKey);}
       if(!source || !['cars','drivers','entries'].every(function(k){return Array.isArray(source[k]);}))
         throw Error('В локальном журнале отсутствуют списки автомобилей, водителей или путевых листов.');
+      var report=prepareImport(source);
       var rows=Object.values(records(source));
       var others=rows.length-source.cars.length-source.drivers.length-source.entries.length;
       var counts='Автомобилей: '+source.cars.length+', водителей: '+source.drivers.length+', путевых листов: '+source.entries.length+', других записей: '+others+'. Всего: '+rows.length+'.';
       if(!rows.length)throw Error('Локальный журнал пуст.');
+      if(report.changed || report.identical)counts+=' Новые ID: '+report.changed+', совпадающих копий: '+report.identical+'.';
+      if(report.ambiguous)counts+=' Ссылок на повторяющиеся ID: '+report.ambiguous+'. Они сохраняют привязку к первой записи с исходным ID.';
+      if(report.missing.length)counts+=' Исходных ссылок без записи: '+report.missing.length+'. Примеры: '+report.missing.slice(0,3).join(', ')+'. Эти ссылки сохраняются.';
       importStatus.textContent=counts;
       if(!confirm(counts+'\nЗагрузить эти записи из локального журнала в общий гараж?')){
         importStatus.textContent='Импорт отменён. '+counts;return;

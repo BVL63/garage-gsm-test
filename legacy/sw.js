@@ -1,9 +1,9 @@
 /* Cache the application shell only. Supabase responses never enter this cache. */
 var scopeUrl = new URL(self.registration.scope);
 var legacy = scopeUrl.pathname.endsWith('/legacy/');
-var cacheName = 'allo-garage-shell:' + scopeUrl.pathname + ':0.8.2.1';
-var files = ['index.html','garage-cloud.js?v=082','garage-reconcile.js?v=082'].concat(
-  legacy ? ['polyfills.js','app.js','xlsx.js'].map(function (p) {return p+'?v=0.8.2-legacy.1';}) : ['legacy/xlsx.js']
+var cacheName = 'allo-garage-shell:' + scopeUrl.pathname + ':0.8.3.1';
+var files = ['index.html','garage-cloud.js?v=083','garage-reconcile.js?v=083'].concat(
+  legacy ? ['polyfills.js','app.js','xlsx.js'].map(function (p) {return p+'?v=0.8.3-legacy.1';}) : ['legacy/xlsx.js']
 );
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(cacheName).then(function(c){return c.addAll(files);}).then(function(){return self.skipWaiting();}));

@@ -117,6 +117,9 @@ var GarageCloud = (function () {
     });
     return result;
   }
+  function startupSetting(row) {
+    return row.collection==='setting' && (row.record_id==='winterStart' || row.record_id==='winterEnd');
+  }
   function empty() { return {entries:[],cars:[],drivers:[],departments:[],makes:[],models:[],variants:[],engines:[],obdReports:[],vacationRequests:[],productionCalendars:{},winterStart:'11-01',winterEnd:'03-31'}; }
   function baseline(){return JSON.parse(localStorage.getItem(KEY+'.base') || '{}');}
   function checkpoint(rows, data) {
@@ -149,6 +152,9 @@ var GarageCloud = (function () {
       if(session.role!=='driver' && !snapshot.records.length && !Object.keys(base).length && manual && !confirm('Начать обмен с пустой облачной базой? Для загрузки прежних данных выберите «Импорт локальной базы».')) return;
       var remote=byKey(snapshot.records.map(function(r){return r.payload ? r : base[keyOf(r)];}));
       var local=records(db), work=Object.assign(dict(),local);
+      var defaultsOnly=Object.values(local).every(function(r){
+        return startupSetting(r) && r.payload.value===empty()[r.record_id];
+      });
       var before=JSON.stringify(db), all=Object.assign(dict(),base,remote,local), conflicts=0;
       for (var key of Object.keys(all)) {
         var old=base[key], here=local[key], there=remote[key];
@@ -162,6 +168,7 @@ var GarageCloud = (function () {
         }
         if(decision.action==='send'){
           var r=here || there || old;
+          if(!there && defaultsOnly && startupSetting(r))continue;
           if(session.role==='driver' && r.collection!=='entries'){if(there)work[key]=there;else delete work[key];continue;}
           there=await rpc('write',{c:r.collection,k:r.record_id,p:r.payload,expected:there?there.revision:0,erase:!here});
           remote[key]=there;
@@ -222,7 +229,7 @@ var GarageCloud = (function () {
       if(report.ambiguous)counts+=' Ссылок на повторяющиеся ID: '+report.ambiguous+'. Они сохраняют привязку к первой записи с исходным ID.';
       if(report.missing.length)counts+=' Исходных ссылок без записи: '+report.missing.length+'. Примеры: '+report.missing.slice(0,3).join(', ')+'. Эти ссылки сохраняются.';
       importStatus.textContent=counts;
-      if(!confirm(counts+'\nЗагрузить эти записи из локального журнала в общий гараж?')){
+      if(!confirm(counts+'\nЗагрузить эти записи из локального журнала в общий гараж? Уже сохранённые в облаке даты зимнего периода будут использованы при расчётах.')){
         importStatus.textContent='Импорт отменён. '+counts;return;
       }
       if(!navigator.onLine)throw Error('Нет подключения к интернету.');

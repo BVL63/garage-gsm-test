@@ -9,7 +9,7 @@ const acorn = require('acorn');
 const { JSDOM } = require('jsdom');
 
 const output = path.resolve(__dirname, '..');
-const version = '0.8.2-legacy.1';
+const version = '0.8.3-legacy.1';
 const targets = { safari: '12', ios: '12' };
 let html = fs.readFileSync(path.join(output, '..', 'index.html'), 'utf8').replace(/\r\n/g, '\n');
 function replaceOnce(input, from, to) {
@@ -81,7 +81,7 @@ html = html.replace(scriptPattern,
 html = html.replace(/<link rel="(?:manifest|apple-touch-icon|icon)"[^>]*>/g, '');
 html = html.replace('<title>АЛЛО ГАРАЖ — ТЕСТ</title>', `<title>АЛЛО ГАРАЖ — Safari 12</title><meta name="allo-garage-version" content="${version}">`);
 html = html.replace('aria-label="Тестовая версия">ТЕСТ', 'aria-label="Версия Safari 12">Safari 12');
-html = html.replace('· ТЕСТ · v0.8.2 ·', `· Safari 12 · v${version} ·`);
+html = html.replace('· ТЕСТ · v0.8.3 ·', `· Safari 12 · v${version} ·`);
 html = html.replace(/onclick="(openDirectory|openRelatedCatalog)\(\\'([a-z]+)\\'\)"/g, `onclick="$1('$2')"`);
 html = html.replace('position:fixed;inset:0;z-index:10000', 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:10000');
 

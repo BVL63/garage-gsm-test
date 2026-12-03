@@ -110,7 +110,7 @@ applyInterfaceMode();
 for (const query of [tabletLayoutQuery, desktopLayoutQuery]) {
   if (query.addEventListener) query.addEventListener('change', applyInterfaceMode);else if (query.addListener) query.addListener(applyInterfaceMode);
 }
-const LEGACY_VERSION = '0.8.2-legacy.1';
+const LEGACY_VERSION = '0.8.3-legacy.1';
 function showUpdateNotice(message, isError = false) {
   const notice = document.getElementById('updateNotice');
   if (!notice) return;
